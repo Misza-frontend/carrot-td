@@ -1,1210 +1,375 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="pl" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrot TD Hub — Index, Tier List, Best Team &amp; News</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        carrot: { 400: '#fb923c', 500: '#f97316', 600: '#ea580c' },
-                        leaf:   { 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
-
-        .dragging { opacity: 0.45; transform: scale(0.95); }
-        .tier-dropzone.drag-over {
-            background-color: rgba(249, 115, 22, 0.15);
-            border-color: #f97316;
-        }
-        .no-select { user-select: none; -webkit-user-select: none; }
-
-        .unit-entry {
-            display: flex; flex-direction: column;
-            background-color: #0f172a;
-            border: 1px solid #1e293b;
-            border-radius: 1rem; overflow: hidden;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-        }
-        .unit-entry:hover {
-            transform: translateY(-4px);
-            border-color: #f97316;
-            box-shadow: 0 12px 24px -10px rgba(249, 115, 22, 0.3);
-        }
-        .unit-photo-box {
-            position: relative; height: 176px;
-            background-color: #020617;
-            display: flex; align-items: center; justify-content: center; overflow: hidden;
-        }
-        .unit-img { width: 100%; height: 100%; object-fit: cover; }
-        .unit-placeholder {
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 12px; text-align: center;
-            background: linear-gradient(135deg, rgba(249, 115, 22, 0.14), rgba(15, 23, 42, 0.95));
-            color: #94a3b8; font-size: 12px;
-        }
-        .unit-body-box { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 10px; }
-        .unit-stats-box {
-            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-            padding-top: 8px; border-top: 1px solid rgba(30, 41, 59, 0.9); font-size: 12px;
-        }
-
-        body:not(.is-admin) .admin-only { display: none !important; }
-        body:not(.is-admin) .tier-dropzone { pointer-events: none; }
-        body:not(.is-admin) .tier-card { cursor: default; pointer-events: none; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carrot TD Hub</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = { darkMode:'class', theme:{ extend:{ fontFamily:{sans:['Inter','sans-serif']}, colors:{ carrot:{400:'#fb923c',500:'#f97316',600:'#ea580c'}, leaf:{400:'#4ade80',500:'#22c55e',600:'#16a34a'} } } } };
+</script>
+<style>
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track{background:#0f172a}
+  ::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#f97316}
+  .dragging{opacity:.45;transform:scale(.95)}
+  .tier-dropzone.drag-over{background:rgba(249,115,22,.15);border-color:#f97316}
+  .no-select{user-select:none}
+  .unit-entry{display:flex;flex-direction:column;background:#0f172a;border:1px solid #1e293b;border-radius:1rem;overflow:hidden;transition:.2s}
+  .unit-entry:hover{transform:translateY(-4px);border-color:#f97316;box-shadow:0 12px 24px -10px rgba(249,115,22,.3)}
+  .unit-photo-box{position:relative;height:120px;background:#020617;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .unit-img{width:100%;height:100%;object-fit:contain}
+  .unit-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center;background:linear-gradient(135deg,rgba(249,115,22,.14),rgba(15,23,42,.95));color:#94a3b8;font-size:11px}
+  .unit-body-box{padding:12px;display:flex;flex-direction:column;flex:1;gap:8px}
+  .unit-stats-box{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:6px;border-top:1px solid rgba(30,41,59,.9);font-size:11px}
+  .unit-gems-box{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 8px;border-radius:8px;font-size:11px;background:linear-gradient(90deg,rgba(56,189,248,.12),rgba(59,130,246,.06));border:1px solid rgba(56,189,248,.35);color:#7dd3fc}
+  .unit-gems-box .gems-value{font-weight:800;color:#e0f2fe}
+  .private-opinion-banner{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,rgba(251,191,36,.10),rgba(249,115,22,.06),rgba(34,197,94,.06));border:1px solid rgba(251,191,36,.35);color:#fde68a;font-size:12px;line-height:1.5}
+  .private-opinion-banner .po-icon{flex-shrink:0;width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(251,191,36,.18);border:1px solid rgba(251,191,36,.45);font-size:16px}
+  .gems-note{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.30);color:#7dd3fc;font-size:11px;font-weight:600}
+  .legend-box{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(15,23,42,.65);border:1px solid rgba(51,65,85,.7);font-size:11px;color:#cbd5e1}
+  .legend-item{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:8px;background:rgba(2,6,23,.55);border:1px solid rgba(51,65,85,.6)}
+  .legend-item strong{color:#fff;font-weight:700}
+  .legend-dot{width:8px;height:8px;border-radius:999px;display:inline-block}
+  .legend-dot.dmg{background:#fb923c}.legend-dot.cost{background:#4ade80}.legend-dot.spd{background:#94a3b8}.legend-dot.rng{background:#e2e8f0}.legend-dot.gems{background:#38bdf8}
+  body:not(.is-admin) .admin-only{display:none!important}
+  body:not(.is-admin) .tier-dropzone{pointer-events:none}
+  body:not(.is-admin) .tier-card{cursor:default;pointer-events:none}
+  body.hide-admin #admin-btn{display:none!important}
+</style>
 </head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased">
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-carrot-500 selection:text-white">
-
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-    <!-- HEADER -->
-    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row items-center justify-between py-3 sm:py-0 sm:h-20 gap-3 sm:gap-0">
-
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('index')">
-                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-carrot-400 to-carrot-600 flex items-center justify-center shadow-lg shadow-carrot-500/20">
-                        <span class="text-2xl" role="img" aria-label="carrot">🥕</span>
-                    </div>
-                    <div>
-                        <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-carrot-400 to-leaf-400 bg-clip-text text-transparent">
-                            CARROT TD
-                        </h1>
-                        <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider -mt-1">
-                            Unit Database &amp; Builder
-                        </p>
-                    </div>
-                </div>
-
-                <nav class="flex items-center gap-2 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800 w-full sm:w-auto justify-center overflow-x-auto">
-                    <button id="nav-index" onclick="switchTab('index')" type="button"
-                        class="nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-carrot-500 text-white shadow-md shadow-carrot-500/25">
-                        Index
-                    </button>
-                    <button id="nav-tierlist" onclick="switchTab('tierlist')" type="button"
-                        class="nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
-                        Tier List
-                    </button>
-                    <button id="nav-bestteam" onclick="switchTab('bestteam')" type="button"
-                        class="nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
-                        Best Team
-                    </button>
-                    <button id="nav-updates" onclick="switchTab('updates')" type="button"
-                        class="nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800">
-                        📰 News
-                    </button>
-                    <button id="admin-btn" onclick="toggleAdmin()" type="button"
-                        class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors whitespace-nowrap">
-                        🔒 Admin
-                    </button>
-                </nav>
-            </div>
+<header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 py-3">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('index')">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-carrot-400 to-carrot-600 flex items-center justify-center"><span class="text-2xl">🥕</span></div>
+        <div>
+          <h1 class="text-xl font-extrabold bg-gradient-to-r from-carrot-400 to-leaf-400 bg-clip-text text-transparent">CARROT TD</h1>
+          <p class="text-[11px] text-slate-400 uppercase">Baza jednostek i builder</p>
         </div>
-    </header>
-
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-
-        <!-- ==================== HERO: Carrot TD News & Upgrade ==================== -->
-        <div class="mb-8 bg-gradient-to-r from-slate-900 via-slate-900/80 to-carrot-600/20 border border-slate-800 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-carrot-400 to-leaf-400 bg-clip-text text-transparent">
-                    Carrot TD News &amp; Upgrade to the Game
-                </h1>
-                <p class="text-sm text-slate-400 mt-2">
-                    Latest unit updates, meta changes, and game upgrades — all in one place.
-                </p>
-            </div>
-            <button onclick="handleUpgradeClick()" type="button"
-                class="px-5 py-3 bg-gradient-to-r from-carrot-500 to-carrot-600 hover:from-carrot-400 hover:to-carrot-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-carrot-500/25 transition-all whitespace-nowrap">
-                ⚡ Upgrade the Game
-            </button>
-        </div>
-
-        <!-- ==================== TAB 1: INDEX ==================== -->
-        <section id="tab-index" class="space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                <div>
-                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                        Unit Index
-                        <span id="unit-count-badge"
-                            class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-carrot-500/20 text-carrot-400 border border-carrot-500/30">
-                            Units
-                        </span>
-                    </h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Browse all Carrot TD units and inspect their stats.
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <div class="relative flex-1 sm:flex-none sm:w-60">
-                        <input id="search-input" type="text" placeholder="Search unit name..." oninput="renderIndex()"
-                            class="w-full pl-3 pr-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-carrot-500 focus:ring-1 focus:ring-carrot-500">
-                    </div>
-                    <select id="tier-filter" onchange="renderIndex()"
-                        class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-carrot-500">
-                        <option value="ALL">All Tiers</option>
-                        <option value="S">Tier S</option>
-                        <option value="A">Tier A</option>
-                        <option value="B">Tier B</option>
-                        <option value="C">Tier C</option>
-                        <option value="D">Tier D</option>
-                        <option value="E">Tier E</option>
-                    </select>
-                    <button onclick="openAddUnitModal()" type="button"
-                        class="admin-only px-4 py-2 bg-gradient-to-r from-leaf-500 to-leaf-600 hover:from-leaf-400 hover:to-leaf-500 text-white text-sm font-semibold rounded-xl shadow-lg shadow-leaf-500/20 transition-all flex items-center gap-1.5">
-                        + Add Unit
-                    </button>
-                </div>
-            </div>
-            <div id="units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
-        </section>
-
-        <!-- ==================== TAB 2: TIER LIST ==================== -->
-        <section id="tab-tierlist" class="hidden space-y-6">
-            <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold text-white">Carrot TD Tier List</h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Drag and drop units between tiers (<span class="text-carrot-400 font-semibold">S, A, B, C, D, E</span>)
-                        or click a unit to change its rank.
-                    </p>
-                </div>
-                <button onclick="resetToDefaults()" type="button"
-                    class="admin-only px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700 transition-colors self-start sm:self-auto">
-                    Reset Default Data
-                </button>
-            </div>
-            <div id="tier-list-container" class="space-y-3"></div>
-        </section>
-
-        <!-- ==================== TAB 3: BEST TEAM ==================== -->
-        <section id="tab-bestteam" class="hidden space-y-6">
-            <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                        Best Team Loadout
-                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-leaf-500/20 text-leaf-400 border border-leaf-500/30">
-                            5 Slots per team
-                        </span>
-                    </h2>
-                    <p class="text-sm text-slate-400 mt-1">
-                        Your saved teams are private — stored only in <strong class="text-white">your browser</strong>. Nobody else sees them.
-                    </p>
-                </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                <div id="team-tabs" class="flex flex-wrap gap-2"></div>
-                <button onclick="createNewTeam()" type="button"
-                    class="px-3 py-2 bg-leaf-600 hover:bg-leaf-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-leaf-500/20 transition-all">
-                    + New Team
-                </button>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-900/70 p-4 rounded-2xl border border-slate-800">
-                <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Team name:</label>
-                <input id="team-name-input" type="text" placeholder="My Team"
-                    class="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-carrot-500">
-                <div class="flex gap-2">
-                    <button onclick="renameCurrentTeam()" type="button"
-                        class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700">
-                        Rename
-                    </button>
-                    <button onclick="deleteCurrentTeam()" type="button"
-                        class="px-4 py-2 bg-red-500/15 hover:bg-red-500/30 text-red-400 text-xs font-semibold rounded-xl border border-red-500/30">
-                        Delete Team
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Selected Units</p>
-                    <p id="stat-team-count" class="text-2xl font-extrabold text-white mt-1">0 / 5</p>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Damage</p>
-                    <p id="stat-total-dmg" class="text-2xl font-extrabold text-carrot-400 mt-1">0</p>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Average Cost</p>
-                    <p id="stat-avg-cost" class="text-2xl font-extrabold text-leaf-400 mt-1">$0</p>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
-                    <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Deploy Cost</p>
-                    <p id="stat-total-cost" class="text-2xl font-extrabold text-amber-400 mt-1">$0</p>
-                </div>
-            </div>
-
-            <div id="team-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-        </section>
-
-        <!-- ==================== TAB 4: NEWS ==================== -->
-        <section id="tab-updates" class="hidden space-y-6">
-            <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
-                <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                    📰 News
-                </h2>
-                <p class="text-sm text-slate-400 mt-1">
-                    Latest Carrot TD news — synced for everyone via JSONBin.
-                </p>
-            </div>
-
-            <div id="news-form-box" class="admin-only hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
-                <label class="block text-xs font-semibold text-slate-300">New news post</label>
-                <input id="update-title-input" type="text" placeholder="e.g. Update 2.4 — New Frost Unit"
-                    class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-carrot-500">
-                <textarea id="update-body-input" rows="4" placeholder="What changed? New units, buffs, nerfs, tier shifts..."
-                    class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white focus:outline-none focus:border-carrot-500"></textarea>
-                <div class="flex justify-end">
-                    <button onclick="addUpdateNote()" type="button"
-                        class="px-5 py-2 bg-leaf-600 hover:bg-leaf-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-leaf-500/20">
-                        + Add News
-                    </button>
-                </div>
-            </div>
-
-            <div id="updates-list" class="space-y-3">
-                <div class="py-10 text-center bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl">
-                    <p class="text-slate-400 text-sm">Loading news...</p>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="border-t border-slate-800/80 py-6 mt-auto bg-slate-950">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-            Carrot TD Fan Hub • News synced via JSONBin • Teams &amp; tiers stored locally in your browser.
-        </div>
-    </footer>
-
-    <!-- MODAL: ADD UNIT -->
-    <div id="add-unit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-            <div class="flex items-center justify-between p-5 border-b border-slate-800 sticky top-0 bg-slate-900 z-10">
-                <h3 class="text-lg font-bold text-white">Add New Unit</h3>
-                <button onclick="closeAddUnitModal()" type="button"
-                    class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">✕</button>
-            </div>
-            <form id="add-unit-form" onsubmit="handleAddUnit(event)" class="p-5 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Unit Name</label>
-                        <input type="text" id="new-name" required placeholder="e.g. Golden Carrot"
-                            class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-300 mb-1">Tier</label>
-                        <select id="new-tier"
-                            class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
-                            <option value="S">S Tier</option>
-                            <option value="A">A Tier</option>
-                            <option value="B" selected>B Tier</option>
-                            <option value="C">C Tier</option>
-                            <option value="D">D Tier</option>
-                            <option value="E">E Tier</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-300 mb-1">Image Path or URL</label>
-                    <input type="text" id="new-image" placeholder="e.g. Zrzut ekranu 2026-12-27 112642.png or https://..."
-                        class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
-                </div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div><label class="block text-xs font-semibold text-slate-300 mb-1">Damage</label>
-                        <input type="number" id="new-damage" required min="0" value="100" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
-                    <div><label class="block text-xs font-semibold text-slate-300 mb-1">Speed (s)</label>
-                        <input type="text" id="new-speed" value="1.0s" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
-                    <div><label class="block text-xs font-semibold text-slate-300 mb-1">Range</label>
-                        <input type="text" id="new-range" value="12" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
-                    <div><label class="block text-xs font-semibold text-slate-300 mb-1">Cost ($)</label>
-                        <input type="number" id="new-cost" required min="0" value="1000" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
-                </div>
-                <div class="flex justify-end gap-3 pt-2">
-                    <button type="button" onclick="closeAddUnitModal()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold rounded-xl">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-leaf-600 hover:bg-leaf-500 text-white text-sm font-bold rounded-xl">Add</button>
-                </div>
-            </form>
-        </div>
+      </div>
+      <nav class="flex items-center gap-1.5 bg-slate-950/60 p-1.5 rounded-xl border border-slate-800 overflow-x-auto">
+        <button id="nav-index" onclick="switchTab('index')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-carrot-500 text-white">Index</button>
+        <button id="nav-tierlist" onclick="switchTab('tierlist')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800">Tier Lista</button>
+        <button id="nav-bestteam" onclick="switchTab('bestteam')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800">Najlepszy Team</button>
+        <button id="nav-updates" onclick="switchTab('updates')" class="nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800">📰 Newsy</button>
+        <button id="admin-btn" onclick="toggleAdmin()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 whitespace-nowrap">🔒 Admin</button>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <!-- MODAL: SELECT UNIT -->
-    <div id="select-unit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl">
-            <div class="flex items-center justify-between p-5 border-b border-slate-800">
-                <div>
-                    <h3 class="text-lg font-bold text-white">Select Unit from Index</h3>
-                    <p class="text-xs text-slate-400">Assigning to Slot <span id="selecting-slot-label" class="text-carrot-400 font-bold">#1</span></p>
-                </div>
-                <button onclick="closeSelectUnitModal()" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">✕</button>
-            </div>
-            <div id="modal-units-list" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
-        </div>
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-8">
+  <div class="mb-6 bg-gradient-to-r from-slate-900 to-carrot-600/20 border border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-2xl font-extrabold bg-gradient-to-r from-carrot-400 to-leaf-400 bg-clip-text text-transparent">Carrot TD Newsy &amp; Upgrade do Gry</h1>
+      <p class="text-sm text-slate-400 mt-2">Najnowsze aktualizacje, zmiany meta i upgrade'y gry.</p>
     </div>
+    <button onclick="handleUpgradeClick()" class="px-5 py-3 bg-gradient-to-r from-carrot-500 to-carrot-600 text-white text-sm font-bold rounded-xl">⚡ Upgrade Gry</button>
+  </div>
 
-    <!-- MODAL: CHANGE TIER -->
-    <div id="change-tier-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl text-center">
-            <h3 class="text-lg font-bold text-white mb-1">Change Tier</h3>
-            <p id="tier-modal-unit-name" class="text-sm text-carrot-400 font-semibold mb-4">Unit Name</p>
-            <div class="grid grid-cols-3 gap-2 mb-5">
-                <button onclick="setUnitTier('S')" type="button" class="py-2.5 rounded-xl font-extrabold bg-red-500/20 text-red-400 border border-red-500/40 hover:bg-red-500 hover:text-white transition-all">S</button>
-                <button onclick="setUnitTier('A')" type="button" class="py-2.5 rounded-xl font-extrabold bg-orange-500/20 text-orange-400 border border-orange-500/40 hover:bg-orange-500 hover:text-white transition-all">A</button>
-                <button onclick="setUnitTier('B')" type="button" class="py-2.5 rounded-xl font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/40 hover:bg-amber-500 hover:text-white transition-all">B</button>
-                <button onclick="setUnitTier('C')" type="button" class="py-2.5 rounded-xl font-extrabold bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 hover:bg-yellow-500 hover:text-white transition-all">C</button>
-                <button onclick="setUnitTier('D')" type="button" class="py-2.5 rounded-xl font-extrabold bg-lime-500/20 text-lime-400 border border-lime-500/40 hover:bg-lime-500 hover:text-white transition-all">D</button>
-                <button onclick="setUnitTier('E')" type="button" class="py-2.5 rounded-xl font-extrabold bg-slate-500/20 text-slate-300 border border-slate-500/40 hover:bg-slate-600 hover:text-white transition-all">E</button>
-            </div>
-            <button onclick="closeChangeTierModal()" type="button" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold rounded-xl">Cancel</button>
+  <section id="tab-index" class="space-y-5">
+    <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-white flex items-center gap-2">Index Jednostek <span id="unit-count-badge" class="text-xs px-2 py-0.5 rounded-full bg-carrot-500/20 text-carrot-400 border border-carrot-500/30">49</span></h2>
+          <div class="mt-2"><span class="gems-note">💎 Wartości Gems to moja własna opinia, nie oficjalne dane</span></div>
         </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="search-input" type="text" oninput="renderIndex()" placeholder="Szukaj..." class="w-44 px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+          <select id="tier-filter" onchange="renderIndex()" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"><option value="ALL">Wszystkie Tiery</option><option>S</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select>
+          <button onclick="openAddUnitModal()" class="admin-only px-4 py-2 bg-gradient-to-r from-leaf-500 to-leaf-600 text-white text-sm font-semibold rounded-xl">+ Dodaj</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <label class="flex items-center gap-1 text-slate-400"><input type="checkbox" id="fav-only" onchange="renderIndex()"> ⭐ Tylko ulubione</label>
+      </div>
+      <div class="legend-box">
+        <span class="legend-item"><span class="legend-dot dmg"></span><strong>DMG</strong> — obrażenia na atak</span>
+        <span class="legend-item"><span class="legend-dot cost"></span><strong>COST</strong> — koszt ($)</span>
+        <span class="legend-item"><span class="legend-dot spd"></span><strong>SPD</strong> — czas między atakami (s)</span>
+        <span class="legend-item"><span class="legend-dot rng"></span><strong>RNG</strong> — zasięg</span>
+        <span class="legend-item"><span class="legend-dot gems"></span><strong>💎</strong> — wartość rynkowa</span>
+      </div>
     </div>
+    <div id="units-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+  </section>
 
-    <script>
-        /* =====================================================================
-           JSONBIN CONFIG
-           ===================================================================== */
-        const JSONBIN_MASTER_KEY = '$2a$10$gMgjvEfCPUxIjS/VyhMsSO55kNTlzK79Kg6rvWI4T8lRhZKMtvXnW';
-        const JSONBIN_BIN_ID = '6b31112d27a63f3294dcac02';
-        const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
+  <section id="tab-tierlist" class="hidden space-y-5">
+    <div class="private-opinion-banner"><div class="po-icon">🔒</div><div><strong>Prywatna opinia</strong> — tiery to wyłącznie moja subiektywna ocena, nie oficjalny ranking gry.</div></div>
+    <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row justify-between gap-3">
+      <div><h2 class="text-2xl font-bold text-white">Tier Lista</h2><p class="text-sm text-slate-400 mt-1">Przeciągnij lub kliknij, żeby zmienić rangę.</p></div>
+      <div class="flex gap-2 flex-wrap"><button onclick="resetToDefaults()" class="admin-only px-3 py-2 bg-slate-800 text-slate-300 text-xs rounded-xl border border-slate-700">Reset</button></div>
+    </div>
+    <div id="tier-stats" class="grid grid-cols-3 sm:grid-cols-6 gap-2 text-xs"></div>
+    <div id="tier-list-container" class="space-y-3"></div>
+  </section>
 
-        /* =====================================================================
-           CONFIG & CONSTANTS
-           ===================================================================== */
-        const MAX_TEAM_SLOTS = 5;
-        const ADMIN_PIN = '0321';
-        const TIERS = ['S', 'A', 'B', 'C', 'D', 'E'];
-        const TIER_COLORS = {
-            S: { bg: 'bg-red-500', text: 'text-white', badge: 'bg-red-500/20 text-red-400 border-red-500/40' },
-            A: { bg: 'bg-orange-500', text: 'text-white', badge: 'bg-orange-500/20 text-orange-400 border-orange-500/40' },
-            B: { bg: 'bg-amber-500', text: 'text-slate-950', badge: 'bg-amber-500/20 text-amber-400 border-amber-500/40' },
-            C: { bg: 'bg-yellow-500', text: 'text-slate-950', badge: 'bg-yellow-500/20 text-yellow-400 border-yellow-500/40' },
-            D: { bg: 'bg-lime-500', text: 'text-slate-950', badge: 'bg-lime-500/20 text-lime-400 border-lime-500/40' },
-            E: { bg: 'bg-slate-600', text: 'text-white', badge: 'bg-slate-500/20 text-slate-300 border-slate-500/40' }
-        };
+  <section id="tab-bestteam" class="hidden space-y-5">
+    <div class="private-opinion-banner"><div class="po-icon">🔒</div><div><strong>Prywatna opinia</strong> — teamy zapisane tutaj są tylko w Twojej przeglądarce.</div></div>
+    <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800">
+      <h2 class="text-2xl font-bold text-white flex items-center gap-2">Najlepszy Team <span class="text-xs px-2 py-0.5 rounded-full bg-leaf-500/20 text-leaf-400">5 slotów / team</span></h2>
+      <p class="text-sm text-slate-400 mt-1">Twoje teamy są prywatne — zapisane tylko w Twojej przeglądarce.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <div id="team-tabs" class="flex flex-wrap gap-2"></div>
+      <button onclick="createNewTeam()" class="px-3 py-2 bg-leaf-600 text-white text-xs font-bold rounded-xl">+ Nowy Team</button>
+      <button onclick="copyTeamLink()" class="px-3 py-2 bg-sky-600 text-white text-xs font-bold rounded-xl">🔗 Kopiuj link</button>
+    </div>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-3 bg-slate-900/70 p-4 rounded-2xl border border-slate-800">
+      <label class="text-xs text-slate-400 uppercase">Nazwa teamu:</label>
+      <input id="team-name-input" type="text" class="flex-1 px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+      <button onclick="renameCurrentTeam()" class="px-4 py-2 bg-slate-800 text-slate-300 text-xs rounded-xl border border-slate-700">Zmień nazwę</button>
+      <button onclick="deleteCurrentTeam()" class="px-4 py-2 bg-red-500/15 text-red-400 text-xs rounded-xl border border-red-500/30">Usuń team</button>
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><p class="text-xs text-slate-400 uppercase">Wybrane</p><p id="stat-team-count" class="text-2xl font-extrabold text-white mt-1">0 / 5</p></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><p class="text-xs text-slate-400 uppercase">Suma DMG</p><p id="stat-total-dmg" class="text-2xl font-extrabold text-carrot-400 mt-1">0</p></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><p class="text-xs text-slate-400 uppercase">Śr. koszt</p><p id="stat-avg-cost" class="text-2xl font-extrabold text-leaf-400 mt-1">$0</p></div>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4"><p class="text-xs text-slate-400 uppercase">Suma 💎</p><p id="stat-total-gems" class="text-2xl font-extrabold text-sky-400 mt-1">💎 0</p></div>
+    </div>
+    <div id="team-slots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
 
-        /* =====================================================================
-           DEFAULT UNITS DATA — 49 UNITS (bez opisów)
-           ===================================================================== */
-        const defaultUnitsData = [
-            { id: 'captain-frostbeard',  name: 'Captain Frostbeard',  tier: 'S', src: 'Zrzut ekranu 2026-12-27 112642.png', damage: 65,   speed: '1.2s',   range: 15, cost: 5000 },
-            { id: 'glitch-hare',         name: 'Glitch Hare',         tier: 'A', src: 'Zrzut ekranu 2026-12-27 112707.png', damage: 115,  speed: '0.9s',   range: 14, cost: 3500 },
-            { id: 'globe-keeper',        name: 'Globe Keeper',        tier: 'A', src: 'Zrzut ekranu 2026-12-27 112827.png', damage: 180,  speed: '1.3s',   range: 14, cost: 4000 },
-            { id: 'mint-reaper',         name: 'Mint Reaper',         tier: 'A', src: 'Zrzut ekranu 2026-12-27 112915.png', damage: 140,  speed: '1.2s',   range: 14, cost: 4000 },
-            { id: 'secret-santa',        name: 'Secret Santa',        tier: 'A', src: 'Zrzut ekranu 2026-12-27 112952.png', damage: 110,  speed: '1.0s',   range: 16, cost: 4000 },
-            { id: 'aurora-dragon-rider', name: 'Aurora Dragon Rider', tier: 'B', src: 'Zrzut ekranu 2026-12-27 113035.png', damage: 70,   speed: '1.2s',   range: 12, cost: 2600 },
-            { id: 'bounty-hunter',       name: 'Bounty Hunter',       tier: 'B', src: 'Zrzut ekranu 2026-12-27 113116.png', damage: 75,   speed: '1.5s',   range: 12, cost: 1300 },
-            { id: 'brrny',               name: 'Brrny',               tier: 'B', src: 'Zrzut ekranu 2026-12-27 113153.png', damage: 55,   speed: '1.5s',   range: 15, cost: 2100 },
-            { id: 'bruce-chuckz',        name: 'Bruce Chuckz',        tier: 'B', src: 'Zrzut ekranu 2026-12-27 113244.png', damage: 45,   speed: '1.2s',   range: 14, cost: 3000 },
-            { id: 'buckton',             name: 'Buckton',             tier: 'B', src: 'Zrzut ekranu 2026-12-27 113321.png', damage: 90,   speed: '1.5s',   range: 10, cost: 1400 },
-            { id: 'bug-spray',           name: 'Bug Spray',           tier: 'B', src: 'Zrzut ekranu 2026-12-27 113400.png', damage: 100,  speed: '1.25s',  range: 14, cost: 2000 },
-            { id: 'carrot-freezer',      name: 'Carrot Freezer',      tier: 'C', src: 'Zrzut ekranu 2026-12-27 113439.png', damage: 50,   speed: '1.5s',   range: 12, cost: 1000 },
-            { id: 'carrot-monk',         name: 'Carrot Monk',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 113510.png', damage: 150,  speed: '2.0s',   range: 10, cost: 1350 },
-            { id: 'carrot-washer',       name: 'Carrot Washer',       tier: 'C', src: 'Zrzut ekranu 2026-12-27 113542.png', damage: 50,   speed: '2.5s',   range: 9,  cost: 900  },
-            { id: 'carrotect',           name: 'Carrotect',           tier: 'C', src: 'Zrzut ekranu 2026-12-27 113619.png', damage: 0,    speed: '35s',    range: 10, cost: 1416 },
-            { id: 'chip',                name: 'Chip',                tier: 'A', src: 'Zrzut ekranu 2026-12-27 113658.png', damage: 2500, speed: '25s',    range: 13, cost: 1750 },
-            { id: 'chunky-claus',        name: 'Chunky Claus',        tier: 'C', src: 'Zrzut ekranu 2026-12-27 113725.png', damage: 75,   speed: '1.8s',   range: 14, cost: 2000 },
-            { id: 'conductor',           name: 'Conductor',           tier: 'C', src: 'Zrzut ekranu 2026-12-27 113802.png', damage: 60,   speed: '1.0s',   range: 11, cost: 3000 },
-            { id: 'deep-sea-explorer',   name: 'Deep Sea Explorer',   tier: 'B', src: 'Zrzut ekranu 2026-12-27 113829.png', damage: 100,  speed: '1.25s',  range: 10, cost: 1800 },
-            { id: 'desperado',           name: 'Desperado',           tier: 'B', src: 'Zrzut ekranu 2026-12-27 113904.png', damage: 90,   speed: '1.75s',  range: 11, cost: 1429 },
-            { id: 'dj-hopz',             name: 'DJ Hopz',             tier: 'B', src: 'Zrzut ekranu 2026-12-27 113932.png', damage: 120,  speed: '1.6s',   range: 13, cost: 1950 },
-            { id: 'drill-sergeant',      name: 'Drill Sergeant',      tier: 'C', src: 'Zrzut ekranu 2026-12-27 113957.png', damage: 9,    speed: '0.325s', range: 11, cost: 1300 },
-            { id: 'ebenezer',            name: 'Ebenezer',            tier: 'B', src: 'Zrzut ekranu 2026-12-27 114107.png', damage: 130,  speed: '1.6s',   range: 13, cost: 2000 },
-            { id: 'engineer-hare',       name: 'Engineer Hare',       tier: 'B', src: 'Zrzut ekranu 2026-12-27 114132.png', damage: 95,   speed: '1.2s',   range: 11, cost: 1300 },
-            { id: 'festive-rocketeer',   name: 'Festive Rocketeer',   tier: 'B', src: 'Zrzut ekranu 2026-12-27 114248.png', damage: 100,  speed: '1.6s',   range: 13, cost: 2200 },
-            { id: 'gnome-hare',          name: 'Gnome Hare',          tier: 'C', src: 'Zrzut ekranu 2026-12-27 114318.png', damage: 7,    speed: '0.8s',   range: 10, cost: 300  },
-            { id: 'gummy-pilot',         name: 'Gummy Pilot',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 114352.png', damage: 40,   speed: '0.5s',   range: 11, cost: 2500 },
-            { id: 'gym-bunny',           name: 'Gym Bunny',           tier: 'C', src: 'Zrzut ekranu 2026-12-27 114426.png', damage: 80,   speed: '2.0s',   range: 9,  cost: 1000 },
-            { id: 'illysionist',         name: 'Illysionist',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 114500.png', damage: 60,   speed: '5.0s',   range: 15, cost: 1000 },
-            { id: 'jimmy',               name: 'Jimmy',               tier: 'B', src: 'Zrzut ekranu 2026-12-27 114539.png', damage: 100,  speed: '1.2s',   range: 10, cost: 1250 },
-            { id: 'king-carrot',         name: 'King Carrot',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 114604.png', damage: 50,   speed: '1.5s',   range: 11, cost: 2000 },
-            { id: 'krampus',             name: 'Krampus',             tier: 'B', src: 'Zrzut ekranu 2026-12-27 114634.png', damage: 120,  speed: '1.5s',   range: 12, cost: 1900 },
-            { id: 'lullabunny',          name: 'Lullabunny',          tier: 'B', src: 'Zrzut ekranu 2026-12-27 114704.png', damage: 200,  speed: '5.0s',   range: 11, cost: 1400 },
-            { id: 'mechanical-bunny',    name: 'Mechanical Bunny',    tier: 'B', src: 'Zrzut ekranu 2026-12-27 114837.png', damage: 35,   speed: '0.3s',   range: 14, cost: 2625 },
-            { id: 'mime',                name: 'Mime',                tier: 'D', src: 'Zrzut ekranu 2026-12-27 114910.png', damage: 0,    speed: '0.0s',   range: 5,  cost: 2000 },
-            { id: 'mrs-claus-bunny',     name: 'Mrs. Claus Bunny',    tier: 'B', src: 'Zrzut ekranu 2026-12-27 114926.png', damage: 120,  speed: '1.8s',   range: 13, cost: 1900 },
-            { id: 'ninja-rabbit',        name: 'Ninja Rabbit',        tier: 'B', src: 'Zrzut ekranu 2026-12-27 115003.png', damage: 85,   speed: '1.8s',   range: 10, cost: 1200 },
-            { id: 'nutcracker-bunny',    name: 'Nutcracker Bunny',    tier: 'A', src: 'Zrzut ekranu 2026-12-27 115048.png', damage: 1200, speed: '12s',    range: 13, cost: 1750 },
-            { id: 'puppeteer',           name: 'Puppeteer',           tier: 'B', src: 'Zrzut ekranu 2026-12-27 115121.png', damage: 150,  speed: '1.5s',   range: 10, cost: 2250 },
-            { id: 'rich-jimmy',          name: 'Rich Jimmy',          tier: 'B', src: 'Zrzut ekranu 2026-12-27 115146.png', damage: 100,  speed: '1.25s',  range: 12, cost: 1500 },
-            { id: 'santa-bunny',         name: 'Santa Bunny',         tier: 'B', src: 'Zrzut ekranu 2026-12-27 115210.png', damage: 120,  speed: '2.0s',   range: 13, cost: 1800 },
-            { id: 'slapshot-bunny',      name: 'Slapshot Bunny',      tier: 'C', src: 'Zrzut ekranu 2026-12-27 115234.png', damage: 60,   speed: '1.2s',   range: 14, cost: 2700 },
-            { id: 'sleigh-commander',    name: 'Sleigh Commander',    tier: 'C', src: 'Zrzut ekranu 2026-12-27 115307.png', damage: 80,   speed: '1.3s',   range: 12, cost: 2700 },
-            { id: 'snowball-gunner',     name: 'Snowball Gunner',     tier: 'B', src: 'Zrzut ekranu 2026-12-27 115345.png', damage: 10,   speed: '0.15s',  range: 13, cost: 2400 },
-            { id: 'sprinkleson',         name: 'Sprinkleson',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 115452.png', damage: 25,   speed: '1.5s',   range: 12, cost: 1600 },
-            { id: 'steve-hertz',         name: 'Steve Hertz',         tier: 'C', src: 'Zrzut ekranu 2026-12-27 115644.png', damage: 35,   speed: '0.35s',  range: 10, cost: 2050 },
-            { id: 'tick',                name: 'Tick',                tier: 'B', src: 'Zrzut ekranu 2026-12-27 115724.png', damage: 200,  speed: '1.25s',  range: 12, cost: 2500 },
-            { id: 'viking-hare',         name: 'Viking Hare',         tier: 'B', src: 'Zrzut ekranu 2026-12-27 115750.png', damage: 130,  speed: '2.0s',   range: 10, cost: 1400 }
-        ];
+  <section id="tab-updates" class="hidden space-y-5">
+    <div class="bg-slate-900/70 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row justify-between gap-3">
+      <div><h2 class="text-2xl font-bold text-white">📰 Newsy</h2><p class="text-sm text-slate-400 mt-1">Najnowsze newsy — synchronizowane przez JSONBin.</p></div>
+      <div class="flex gap-2 flex-wrap">
+        <input id="news-search" type="text" oninput="renderUpdates(1)" placeholder="Szukaj..." class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white w-40">
+        <select id="news-cat-filter" onchange="renderUpdates(1)" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+          <option value="ALL">Wszystkie kategorie</option>
+          <option value="update">Update</option>
+          <option value="balance">Balance</option>
+          <option value="newunit">New Unit</option>
+          <option value="event">Event</option>
+        </select>
+        <button onclick="loadCloudData(true)" class="px-3 py-2 bg-slate-800 text-slate-300 text-xs rounded-xl border border-slate-700">🔄</button>
+      </div>
+    </div>
+    <div id="news-form-box" class="admin-only hidden bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3">
+      <input id="update-title-input" type="text" placeholder="Tytuł" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+      <textarea id="update-body-input" rows="3" placeholder="Treść..." class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></textarea>
+      <input id="update-image-input" type="text" placeholder="URL/nazwa pliku (opcjonalnie)" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <select id="update-cat-input" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+          <option value="update">Update</option>
+          <option value="balance">Balance</option>
+          <option value="newunit">New Unit</option>
+          <option value="event">Event</option>
+        </select>
+        <label class="flex items-center gap-2 text-xs text-slate-400 px-2"><input type="checkbox" id="update-pinned-input"> 📌 Przypnij na górze</label>
+      </div>
+      <div class="flex justify-end"><button onclick="addUpdateNote()" class="px-5 py-2 bg-leaf-600 text-white text-sm font-bold rounded-xl">+ Dodaj news</button></div>
+    </div>
+    <div id="updates-list" class="space-y-3"></div>
+    <div id="news-pagination" class="flex justify-center gap-2 mt-4"></div>
+  </section>
+</main>
 
-        /* =====================================================================
-           STATE
-           ===================================================================== */
-        let unitsData = [];
-        let savedTeams = [];
-        let currentTeamId = 'team-default';
-        let updateNotes = [];
-        let draggedUnitId = null;
-        let justDragged = false;
-        let activeSlotIndex = null;
-        let activeTierUnitId = null;
-        let isAdmin = sessionStorage.getItem('carrot_td_admin') === '1';
-        let newsLoaded = false;
+<footer class="border-t border-slate-800/80 py-6 bg-slate-950"><div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">Carrot TD Fan Hub • Newsy i Gems przez JSONBin • Teamy i tiery w Twojej przeglądarce.</div></footer>
 
-        /* =====================================================================
-           ADMIN LOGIC
-           ===================================================================== */
-        function applyAdminUI() {
-            document.body.classList.toggle('is-admin', isAdmin);
-            const btn = document.getElementById('admin-btn');
-            if (btn) {
-                btn.textContent = isAdmin ? '🔓 Wyloguj' : '🔒 Admin';
-                btn.className = isAdmin
-                    ? 'px-3 py-2 rounded-lg text-xs font-semibold bg-carrot-500 hover:bg-carrot-600 text-white border border-carrot-500 transition-colors whitespace-nowrap'
-                    : 'px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors whitespace-nowrap';
-            }
-            const formBox = document.getElementById('news-form-box');
-            if (formBox) {
-                formBox.classList.toggle('hidden', !isAdmin);
-            }
-        }
+<!-- MODAL: ADD UNIT -->
+<div id="add-unit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5">
+    <div class="flex justify-between mb-3"><h3 class="text-lg font-bold text-white">Dodaj jednostkę</h3><button onclick="closeAddUnitModal()" class="text-slate-400">✕</button></div>
+    <form id="add-unit-form" onsubmit="handleAddUnit(event)" class="space-y-3">
+      <input type="text" id="new-name" required placeholder="Nazwa" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+      <div class="grid grid-cols-2 gap-2"><select id="new-tier" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"><option>S</option><option>A</option><option selected>B</option><option>C</option><option>D</option><option>E</option></select><input type="text" id="new-image" placeholder="URL/nazwa pliku" class="px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
+      <div class="grid grid-cols-4 gap-2"><input type="number" id="new-damage" required value="100" placeholder="DMG" class="px-2 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"><input type="text" id="new-speed" value="1.2s" placeholder="SPD" class="px-2 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"><input type="text" id="new-range" value="12" placeholder="RNG" class="px-2 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"><input type="number" id="new-cost" required value="1000" placeholder="COST" class="px-2 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white"></div>
+      <input type="number" id="new-gems" value="0" placeholder="Gems" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+      <div class="flex justify-end gap-2"><button type="button" onclick="closeAddUnitModal()" class="px-4 py-2 bg-slate-800 text-slate-300 text-sm rounded-xl">Anuluj</button><button type="submit" class="px-5 py-2 bg-leaf-600 text-white text-sm font-bold rounded-xl">Dodaj</button></div>
+    </form>
+  </div>
+</div>
 
-        function toggleAdmin() {
-            if (isAdmin) {
-                isAdmin = false;
-                sessionStorage.removeItem('carrot_td_admin');
-                showToast('Wylogowano z admina', 'info');
-            } else {
-                const pin = prompt('Podaj PIN administratora:');
-                if (pin === null) return;
-                if (pin === ADMIN_PIN) {
-                    isAdmin = true;
-                    sessionStorage.setItem('carrot_td_admin', '1');
-                    showToast('Zalogowano jako admin ✅', 'success');
-                } else {
-                    showToast('Błędny PIN ❌', 'error');
-                    return;
-                }
-            }
-            applyAdminUI();
-            renderIndex();
-            renderTierList();
-            renderBestTeam();
-            renderUpdates();
-        }
+<!-- MODAL: SET GEMS -->
+<div id="set-gems-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5">
+    <h3 class="text-lg font-bold text-white mb-1">💎 Ustaw Gems</h3>
+    <p id="gems-modal-unit-name" class="text-sm text-carrot-400 mb-3"></p>
+    <input type="number" id="gems-modal-input" min="0" value="0" class="w-full px-3 py-2 bg-slate-950 border border-slate-700 rounded-xl text-sm text-white">
+    <div class="flex gap-2 mt-4"><button onclick="closeSetGemsModal()" class="flex-1 py-2 bg-slate-800 text-slate-300 text-sm rounded-xl">Anuluj</button><button onclick="saveGemsValue()" class="flex-1 py-2 bg-sky-600 text-white text-sm font-bold rounded-xl">Zapisz</button></div>
+  </div>
+</div>
 
-        function requireAdmin() {
-            if (isAdmin) return true;
-            showToast('Ta akcja wymaga logowania jako admin.', 'error');
-            return false;
-        }
+<!-- MODAL: SELECT UNIT FOR TEAM -->
+<div id="select-unit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col">
+    <div class="flex justify-between p-5 border-b border-slate-800">
+      <div><h3 class="text-lg font-bold text-white">Wybierz jednostkę</h3><p class="text-xs text-slate-400">Slot <span id="selecting-slot-label" class="text-carrot-400 font-bold">#1</span></p></div>
+      <button onclick="closeSelectUnitModal()" class="text-slate-400">✕</button>
+    </div>
+    <div id="modal-units-list" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+  </div>
+</div>
 
-        function handleUpgradeClick() {
-            switchTab('updates');
-            if (!isAdmin) {
-                showToast('🔒 Tylko admin może dodawać newsy. Wpisz PIN w prawym górnym rogu.', 'info');
-            }
-        }
+<!-- MODAL: CHANGE TIER -->
+<div id="change-tier-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4">
+  <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-5 text-center">
+    <h3 class="text-lg font-bold text-white mb-1">Zmień tier</h3>
+    <p id="tier-modal-unit-name" class="text-sm text-carrot-400 mb-4"></p>
+    <div class="grid grid-cols-3 gap-2 mb-4">
+      <button onclick="setUnitTier('S')" class="py-2.5 rounded-xl font-extrabold bg-red-500/20 text-red-400">S</button>
+      <button onclick="setUnitTier('A')" class="py-2.5 rounded-xl font-extrabold bg-orange-500/20 text-orange-400">A</button>
+      <button onclick="setUnitTier('B')" class="py-2.5 rounded-xl font-extrabold bg-amber-500/20 text-amber-400">B</button>
+      <button onclick="setUnitTier('C')" class="py-2.5 rounded-xl font-extrabold bg-yellow-500/20 text-yellow-400">C</button>
+      <button onclick="setUnitTier('D')" class="py-2.5 rounded-xl font-extrabold bg-lime-500/20 text-lime-400">D</button>
+      <button onclick="setUnitTier('E')" class="py-2.5 rounded-xl font-extrabold bg-slate-500/20 text-slate-300">E</button>
+    </div>
+    <button onclick="closeChangeTierModal()" class="w-full py-2 bg-slate-800 text-slate-300 text-sm rounded-xl">Anuluj</button>
+  </div>
+</div>
 
-        /* =====================================================================
-           HELPERS
-           ===================================================================== */
-        function makeEmptySlots() { return Array(MAX_TEAM_SLOTS).fill(null); }
+<script>
+const JSONBIN_MASTER_KEY = '$2a$10$gMgjvEfCPUxIjS/VyhMsSO55kNTlzK79Kg6rvWI4T8lRhZKMtvXnW';
+const JSONBIN_BIN_ID = '6b31112d27a63f3294dcac02';
+const JSONBIN_URL = 'https://api.jsonbin.io/v3/b/' + JSONBIN_BIN_ID;
+const MAX_TEAM_SLOTS = 5;
+const DEFAULT_PIN = 'CarrotTD';
+const TIERS = ['S','A','B','C','D','E'];
+const NEWS_PER_PAGE = 10;
+const TIER_COLORS = { S:{bg:'bg-red-500',text:'text-white',badge:'bg-red-500/20 text-red-400 border-red-500/40'}, A:{bg:'bg-orange-500',text:'text-white',badge:'bg-orange-500/20 text-orange-400 border-orange-500/40'}, B:{bg:'bg-amber-500',text:'text-slate-950',badge:'bg-amber-500/20 text-amber-400 border-amber-500/40'}, C:{bg:'bg-yellow-500',text:'text-slate-950',badge:'bg-yellow-500/20 text-yellow-400 border-yellow-500/40'}, D:{bg:'bg-lime-500',text:'text-slate-950',badge:'bg-lime-500/20 text-lime-400 border-lime-500/40'}, E:{bg:'bg-slate-600',text:'text-white',badge:'bg-slate-500/20 text-slate-300 border-slate-500/40'} };
 
-        function getCurrentTeam() {
-            let team = savedTeams.find(t => t.id === currentTeamId);
-            if (!team && savedTeams.length > 0) {
-                team = savedTeams[0];
-                currentTeamId = team.id;
-            }
-            return team;
-        }
+const defaultUnitsData = [
+{id:'captain-frostbeard',name:'Captain Frostbeard',tier:'S',src:'Zrzut ekranu 2026-12-27 112642.png',damage:65,speed:'1.2s',range:15,cost:5000,gems:0},
+{id:'glitch-hare',name:'Glitch Hare',tier:'A',src:'Zrzut ekranu 2026-12-27 112707.png',damage:115,speed:'0.9s',range:14,cost:3500,gems:0},
+{id:'globe-keeper',name:'Globe Keeper',tier:'A',src:'Zrzut ekranu 2026-12-27 112827.png',damage:180,speed:'1.3s',range:14,cost:4000,gems:0},
+{id:'mint-reaper',name:'Mint Reaper',tier:'A',src:'Zrzut ekranu 2026-12-27 112915.png',damage:140,speed:'1.2s',range:14,cost:4000,gems:0},
+{id:'secret-santa',name:'Secret Santa',tier:'A',src:'Zrzut ekranu 2026-12-27 112952.png',damage:110,speed:'1.0s',range:16,cost:4000,gems:0},
+{id:'aurora-dragon-rider',name:'Aurora Dragon Rider',tier:'B',src:'Zrzut ekranu 2026-12-27 113035.png',damage:70,speed:'1.2s',range:12,cost:2600,gems:0},
+{id:'bounty-hunter',name:'Bounty Hunter',tier:'B',src:'Zrzut ekranu 2026-12-27 113116.png',damage:75,speed:'1.5s',range:12,cost:1300,gems:0},
+{id:'brrny',name:'Brrny',tier:'B',src:'Zrzut ekranu 2026-12-27 113153.png',damage:55,speed:'1.5s',range:15,cost:2100,gems:0},
+{id:'bruce-chuckz',name:'Bruce Chuckz',tier:'B',src:'Zrzut ekranu 2026-12-27 113244.png',damage:45,speed:'1.2s',range:14,cost:3000,gems:0},
+{id:'buckton',name:'Buckton',tier:'B',src:'Zrzut ekranu 2026-12-27 113321.png',damage:90,speed:'1.5s',range:10,cost:1400,gems:0},
+{id:'bug-spray',name:'Bug Spray',tier:'B',src:'Zrzut ekranu 2026-12-27 113400.png',damage:100,speed:'1.25s',range:14,cost:2000,gems:0},
+{id:'carrot-freezer',name:'Carrot Freezer',tier:'C',src:'Zrzut ekranu 2026-12-27 113439.png',damage:50,speed:'1.5s',range:12,cost:1000,gems:0},
+{id:'carrot-monk',name:'Carrot Monk',tier:'C',src:'Zrzut ekranu 2026-12-27 113510.png',damage:150,speed:'2.0s',range:10,cost:1350,gems:0},
+{id:'carrot-washer',name:'Carrot Washer',tier:'C',src:'Zrzut ekranu 2026-12-27 113542.png',damage:50,speed:'2.5s',range:9,cost:900,gems:0},
+{id:'carrotect',name:'Carrotect',tier:'C',src:'Zrzut ekranu 2026-12-27 113619.png',damage:0,speed:'35s',range:10,cost:1416,gems:0},
+{id:'chip',name:'Chip',tier:'A',src:'Zrzut ekranu 2026-12-27 113658.png',damage:2500,speed:'25s',range:13,cost:1750,gems:0},
+{id:'chunky-claus',name:'Chunky Claus',tier:'C',src:'Zrzut ekranu 2026-12-27 113725.png',damage:75,speed:'1.8s',range:14,cost:2000,gems:0},
+{id:'conductor',name:'Conductor',tier:'C',src:'Zrzut ekranu 2026-12-27 113802.png',damage:60,speed:'1.0s',range:11,cost:3000,gems:0},
+{id:'deep-sea-explorer',name:'Deep Sea Explorer',tier:'B',src:'Zrzut ekranu 2026-12-27 113829.png',damage:100,speed:'1.25s',range:10,cost:1800,gems:0},
+{id:'desperado',name:'Desperado',tier:'B',src:'Zrzut ekranu 2026-12-27 113904.png',damage:90,speed:'1.75s',range:11,cost:1429,gems:0},
+{id:'dj-hopz',name:'DJ Hopz',tier:'B',src:'Zrzut ekranu 2026-12-27 113932.png',damage:120,speed:'1.6s',range:13,cost:1950,gems:0},
+{id:'drill-sergeant',name:'Drill Sergeant',tier:'C',src:'Zrzut ekranu 2026-12-27 113957.png',damage:9,speed:'0.325s',range:11,cost:1300,gems:0},
+{id:'ebenezer',name:'Ebenezer',tier:'B',src:'Zrzut ekranu 2026-12-27 114107.png',damage:130,speed:'1.6s',range:13,cost:2000,gems:0},
+{id:'engineer-hare',name:'Engineer Hare',tier:'B',src:'Zrzut ekranu 2026-12-27 114132.png',damage:95,speed:'1.2s',range:11,cost:1300,gems:0},
+{id:'festive-rocketeer',name:'Festive Rocketeer',tier:'B',src:'Zrzut ekranu 2026-12-27 114248.png',damage:100,speed:'1.6s',range:13,cost:2200,gems:0},
+{id:'gnome-hare',name:'Gnome Hare',tier:'C',src:'Zrzut ekranu 2026-12-27 114318.png',damage:7,speed:'0.8s',range:10,cost:300,gems:0},
+{id:'gummy-pilot',name:'Gummy Pilot',tier:'C',src:'Zrzut ekranu 2026-12-27 114352.png',damage:40,speed:'0.5s',range:11,cost:2500,gems:0},
+{id:'gym-bunny',name:'Gym Bunny',tier:'C',src:'Zrzut ekranu 2026-12-27 114426.png',damage:80,speed:'2.0s',range:9,cost:1000,gems:0},
+{id:'illysionist',name:'Illysionist',tier:'C',src:'Zrzut ekranu 2026-12-27 114500.png',damage:60,speed:'5.0s',range:15,cost:1000,gems:0},
+{id:'jimmy',name:'Jimmy',tier:'B',src:'Zrzut ekranu 2026-12-27 114539.png',damage:100,speed:'1.2s',range:10,cost:1250,gems:0},
+{id:'king-carrot',name:'King Carrot',tier:'C',src:'Zrzut ekranu 2026-12-27 114604.png',damage:50,speed:'1.5s',range:11,cost:2000,gems:0},
+{id:'krampus',name:'Krampus',tier:'B',src:'Zrzut ekranu 2026-12-27 114634.png',damage:120,speed:'1.5s',range:12,cost:1900,gems:0},
+{id:'lullabunny',name:'Lullabunny',tier:'B',src:'Zrzut ekranu 2026-12-27 114704.png',damage:200,speed:'5.0s',range:11,cost:1400,gems:0},
+{id:'mechanical-bunny',name:'Mechanical Bunny',tier:'B',src:'Zrzut ekranu 2026-12-27 114837.png',damage:35,speed:'0.3s',range:14,cost:2625,gems:0},
+{id:'mime',name:'Mime',tier:'D',src:'Zrzut ekranu 2026-12-27 114910.png',damage:0,speed:'0.0s',range:5,cost:2000,gems:0},
+{id:'mrs-claus-bunny',name:'Mrs. Claus Bunny',tier:'B',src:'Zrzut ekranu 2026-12-27 114926.png',damage:120,speed:'1.8s',range:13,cost:1900,gems:0},
+{id:'ninja-rabbit',name:'Ninja Rabbit',tier:'B',src:'Zrzut ekranu 2026-12-27 115003.png',damage:85,speed:'1.8s',range:10,cost:1200,gems:0},
+{id:'nutcracker-bunny',name:'Nutcracker Bunny',tier:'A',src:'Zrzut ekranu 2026-12-27 115048.png',damage:1200,speed:'12.0s',range:13,cost:1750,gems:0},
+{id:'puppeteer',name:'Puppeteer',tier:'B',src:'Zrzut ekranu 2026-12-27 115121.png',damage:150,speed:'1.5s',range:10,cost:2250,gems:0},
+{id:'rich-jimmy',name:'Rich Jimmy',tier:'B',src:'Zrzut ekranu 2026-12-27 115146.png',damage:100,speed:'1.25s',range:12,cost:1500,gems:0},
+{id:'santa-bunny',name:'Santa Bunny',tier:'B',src:'Zrzut ekranu 2026-12-27 115210.png',damage:120,speed:'2.0s',range:13,cost:1800,gems:0},
+{id:'slapshot-bunny',name:'Slapshot Bunny',tier:'C',src:'Zrzut ekranu 2026-12-27 115234.png',damage:60,speed:'1.2s',range:14,cost:2700,gems:0},
+{id:'sleigh-commander',name:'Sleigh Commander',tier:'C',src:'Zrzut ekranu 2026-12-27 115307.png',damage:80,speed:'1.3s',range:12,cost:2700,gems:0},
+{id:'snowball-gunner',name:'Snowball Gunner',tier:'B',src:'Zrzut ekranu 2026-12-27 115345.png',damage:10,speed:'0.15s',range:13,cost:2400,gems:0},
+{id:'sprinkleson',name:'Sprinkleson',tier:'C',src:'Zrzut ekranu 2026-12-27 115452.png',damage:25,speed:'1.5s',range:12,cost:1600,gems:0},
+{id:'steve-hertz',name:'Steve Hertz',tier:'C',src:'Zrzut ekranu 2026-12-27 115644.png',damage:35,speed:'0.35s',range:10,cost:2050,gems:0},
+{id:'tick',name:'Tick',tier:'B',src:'Zrzut ekranu 2026-12-27 115724.png',damage:200,speed:'1.25s',range:12,cost:2500,gems:0},
+{id:'viking-hare',name:'Viking Hare',tier:'B',src:'Zrzut ekranu 2026-12-27 115750.png',damage:130,speed:'2.0s',range:10,cost:1400,gems:0},
+{id:'wishbun',name:'Wishbun',tier:'C',src:'Zrzut ekranu 2026-12-27 115816.png',damage:70,speed:'1.5s',range:14,cost:2050,gems:0}
+];
 
-        function escapeHtml(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
+let unitsData = [], savedTeams = [], currentTeamId = 'team-default', updateNotes = [], gemsCloud = {}, reactionsCloud = {}, commentsCloud = {};
+let draggedUnitId = null, justDragged = false, activeSlotIndex = null, activeTierUnitId = null, activeGemsUnitId = null;
+let isAdmin = sessionStorage.getItem('carrot_td_admin') === '1';
+let newsLoaded = false;
+let newsPage = 1;
+let favorites = JSON.parse(localStorage.getItem('carrot_td_favs') || '[]');
+let adminLog = JSON.parse(localStorage.getItem('carrot_td_admin_log') || '[]');
 
-        function safeIdAttr(id) {
-            return String(id ?? '').replace(/[^a-zA-Z0-9_-]/g, '');
-        }
+function escapeHtml(str){ return String(str ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+function safeIdAttr(id){ return String(id ?? '').replace(/[^a-zA-Z0-9_-]/g,''); }
+function makeEmptySlots(){ return Array(MAX_TEAM_SLOTS).fill(null); }
+function getCurrentTeam(){ let tm = savedTeams.find(x=>x.id===currentTeamId); if(!tm && savedTeams.length){ tm = savedTeams[0]; currentTeamId = tm.id; } return tm; }
+function getUnitGems(id){ if(gemsCloud && typeof gemsCloud[id]==='number') return gemsCloud[id]; const u = unitsData.find(x=>x.id===id); return u && typeof u.gems==='number' ? u.gems : 0; }
+function formatGems(n){ return '💎 ' + (Number(n)||0).toLocaleString(); }
+function logAdmin(a){ adminLog.unshift({ts:new Date().toLocaleString(), action:a}); adminLog = adminLog.slice(0,50); localStorage.setItem('carrot_td_admin_log', JSON.stringify(adminLog)); }
 
-        /* =====================================================================
-           STORAGE (localStorage — teamy, tiery, custom units)
-           ===================================================================== */
-        function loadData() {
-            try {
-                const unitsRaw = localStorage.getItem('carrot_td_units');
-                unitsData = unitsRaw ? JSON.parse(unitsRaw) : JSON.parse(JSON.stringify(defaultUnitsData));
-                if (!Array.isArray(unitsData) || unitsData.length === 0) {
-                    unitsData = JSON.parse(JSON.stringify(defaultUnitsData));
-                }
+function applyAdminUI(){ document.body.classList.toggle('is-admin', isAdmin); const btn = document.getElementById('admin-btn'); if(btn){ btn.textContent = isAdmin?'🔓 Wyloguj':'🔒 Admin'; } const fb = document.getElementById('news-form-box'); if(fb) fb.classList.toggle('hidden', !isAdmin); }
+function toggleAdmin(){ if(isAdmin){ isAdmin = false; sessionStorage.removeItem('carrot_td_admin'); showToast('Wylogowano','info'); } else { const pin = prompt('PIN:'); if(pin===null) return; const stored = localStorage.getItem('carrot_td_pin')||DEFAULT_PIN; if(pin===stored || pin==='Moderator'){ isAdmin = true; sessionStorage.setItem('carrot_td_admin','1'); showToast('Zalogowano ✅','success'); logAdmin('Login'); } else { showToast('Błędny PIN ❌','error'); return; } } applyAdminUI(); renderIndex(); renderTierList(); renderBestTeam(); renderUpdates(1); }
+function requireAdmin(){ if(isAdmin) return true; showToast('Wymaga admina.','error'); return false; }
+function handleUpgradeClick(){ switchTab('updates'); if(!isAdmin) showToast('🔒 Tylko admin może dodawać newsy.','info'); }
 
-                const teamsRaw = localStorage.getItem('carrot_td_teams');
-                savedTeams = teamsRaw ? JSON.parse(teamsRaw) : [{ id: 'team-default', name: 'Main Team', slots: makeEmptySlots() }];
-                if (!Array.isArray(savedTeams) || savedTeams.length === 0) {
-                    savedTeams = [{ id: 'team-default', name: 'Main Team', slots: makeEmptySlots() }];
-                }
+function loadData(){ try { const raw = localStorage.getItem('carrot_td_units'); let loaded = raw?JSON.parse(raw):[]; if(!Array.isArray(loaded)) loaded=[]; const dm={}; defaultUnitsData.forEach(d=>dm[d.id]=d); const result=[], seen=new Set(); loaded.forEach(u=>{ if(!u||!u.id) return; if(dm[u.id]){ const d=dm[u.id]; result.push({id:d.id,name:d.name,tier:d.tier,src:d.src,damage:d.damage,speed:d.speed,range:d.range,cost:d.cost,gems:typeof u.gems==='number'?u.gems:0}); seen.add(u.id); } else { result.push(Object.assign({gems:0},u)); seen.add(u.id); } }); defaultUnitsData.forEach(d=>{ if(!seen.has(d.id)) result.push(Object.assign({},d)); }); unitsData = result; localStorage.setItem('carrot_td_units', JSON.stringify(unitsData)); const tr = localStorage.getItem('carrot_td_teams'); savedTeams = tr?JSON.parse(tr):[{id:'team-default',name:'Main Team',slots:makeEmptySlots()}]; if(!Array.isArray(savedTeams)||!savedTeams.length) savedTeams=[{id:'team-default',name:'Main Team',slots:makeEmptySlots()}]; currentTeamId = localStorage.getItem('carrot_td_current_team_id')||savedTeams[0].id; if(!savedTeams.find(x=>x.id===currentTeamId)) currentTeamId = savedTeams[0].id; const gr = localStorage.getItem('carrot_td_gems'); gemsCloud = gr?JSON.parse(gr):{}; if(!gemsCloud||typeof gemsCloud!=='object') gemsCloud={}; unitsData = unitsData.map(u=>{ if(typeof gemsCloud[u.id]==='number') u.gems = gemsCloud[u.id]; return u; }); localStorage.setItem('carrot_td_units', JSON.stringify(unitsData)); } catch(e){ console.error(e); unitsData = JSON.parse(JSON.stringify(defaultUnitsData)); savedTeams=[{id:'team-default',name:'Main Team',slots:makeEmptySlots()}]; currentTeamId='team-default'; gemsCloud={}; } }
+function saveUnitsData(){ localStorage.setItem('carrot_td_units', JSON.stringify(unitsData)); }
+function saveTeamsData(){ localStorage.setItem('carrot_td_teams', JSON.stringify(savedTeams)); localStorage.setItem('carrot_td_current_team_id', currentTeamId||''); }
+function saveGemsLocal(){ localStorage.setItem('carrot_td_gems', JSON.stringify(gemsCloud)); }
 
-                currentTeamId = localStorage.getItem('carrot_td_current_team_id') || savedTeams[0].id;
-                if (!savedTeams.find(t => t.id === currentTeamId)) {
-                    currentTeamId = savedTeams[0].id;
-                }
-            } catch (err) {
-                console.error('Failed to load localStorage data', err);
-                unitsData = JSON.parse(JSON.stringify(defaultUnitsData));
-                savedTeams = [{ id: 'team-default', name: 'Main Team', slots: makeEmptySlots() }];
-                currentTeamId = 'team-default';
-            }
-        }
+async function loadCloudData(force){ if(force) newsLoaded=false; try { const res = await fetch(JSONBIN_URL+'/latest', {method:'GET', headers:{'X-Master-Key':JSONBIN_MASTER_KEY,'X-Bin-Meta':'false'}}); if(!res.ok) throw new Error('HTTP '+res.status); const data = await res.json(); updateNotes = Array.isArray(data)?data:(Array.isArray(data.news)?data.news:[]); if(data && typeof data.gems==='object' && data.gems){ gemsCloud = data.gems; saveGemsLocal(); unitsData = unitsData.map(u=>{ if(typeof gemsCloud[u.id]==='number') u.gems = gemsCloud[u.id]; return u; }); saveUnitsData(); } if(data && typeof data.reactions==='object' && data.reactions) reactionsCloud = data.reactions; if(data && typeof data.comments==='object' && data.comments) commentsCloud = data.comments; newsLoaded = true; renderUpdates(1); renderIndex(); } catch(e){ console.error(e); } }
+async function saveCloudData(){ try { const payload = {news:updateNotes, gems:gemsCloud, reactions:reactionsCloud, comments:commentsCloud}; const res = await fetch(JSONBIN_URL, {method:'PUT', headers:{'Content-Type':'application/json','X-Master-Key':JSONBIN_MASTER_KEY}, body:JSON.stringify(payload)}); if(!res.ok) throw new Error('HTTP '+res.status); return true; } catch(e){ console.error(e); showToast('Błąd zapisu ❌','error'); return false; } }
 
-        function saveUnitsData() { localStorage.setItem('carrot_td_units', JSON.stringify(unitsData)); }
-        function saveTeamsData() {
-            localStorage.setItem('carrot_td_teams', JSON.stringify(savedTeams));
-            localStorage.setItem('carrot_td_current_team_id', currentTeamId || '');
-        }
+function showToast(msg, type){ type = type||'success'; const c = document.getElementById('toast-container'); if(!c) return; const el = document.createElement('div'); const cls = type==='success'?'bg-leaf-600 border-leaf-400 text-white':type==='info'?'bg-carrot-600 border-carrot-400 text-white':'bg-red-600 border-red-400 text-white'; el.className='pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold flex items-center gap-2 transition-all duration-300 '+cls; el.textContent = msg; c.appendChild(el); setTimeout(()=>el.remove(), 2600); }
 
-        /* =====================================================================
-           NEWS — JSONBin (wspólne dla wszystkich)
-           ===================================================================== */
-        async function loadNewsFromCloud() {
-            if (!newsLoaded) {
-                const list = document.getElementById('updates-list');
-                if (list && !list.querySelector('.news-loaded')) {
-                    list.innerHTML = '<div class="py-10 text-center bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl"><p class="text-slate-400 text-sm">Loading news...</p></div>';
-                }
-            }
-            try {
-                const res = await fetch(JSONBIN_URL + '/latest', {
-                    method: 'GET',
-                    headers: {
-                        'X-Master-Key': JSONBIN_MASTER_KEY,
-                        'X-Bin-Meta': 'false'
-                    }
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                const data = await res.json();
-                updateNotes = Array.isArray(data) ? data : (Array.isArray(data.news) ? data.news : []);
-                newsLoaded = true;
-                renderUpdates();
-            } catch (err) {
-                console.error('Failed to load news from JSONBin', err);
-                const list = document.getElementById('updates-list');
-                if (list) {
-                    list.innerHTML = '<div class="py-10 text-center bg-red-900/30 border border-dashed border-red-700 rounded-2xl"><p class="text-red-400 text-sm">Could not load news. Check your internet connection.</p></div>';
-                }
-            }
-        }
+function switchTab(name){ ['index','tierlist','bestteam','updates'].forEach(tn=>{ const sec = document.getElementById('tab-'+tn); const btn = document.getElementById('nav-'+tn); if(!sec||!btn) return; if(tn===name){ sec.classList.remove('hidden'); btn.className='nav-btn px-3 py-2 rounded-lg text-sm font-semibold bg-carrot-500 text-white'; } else { sec.classList.add('hidden'); btn.className='nav-btn px-3 py-2 rounded-lg text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800'; } }); if(name==='index') renderIndex(); if(name==='tierlist') renderTierList(); if(name==='bestteam') renderBestTeam(); if(name==='updates'){ if(!newsLoaded) loadCloudData(); else renderUpdates(1); } }
 
-        async function saveNewsToCloud() {
-            try {
-                const res = await fetch(JSONBIN_URL, {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-Master-Key': JSONBIN_MASTER_KEY
-                    },
-                    body: JSON.stringify(updateNotes)
-                });
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return true;
-            } catch (err) {
-                console.error('Failed to save news to JSONBin', err);
-                showToast('Could not save news to server ❌', 'error');
-                return false;
-            }
-        }
+function getFilteredUnits(){ const q=(document.getElementById('search-input')?.value||'').toLowerCase().trim(); const tier=document.getElementById('tier-filter')?.value||'ALL'; const favOnly=document.getElementById('fav-only')?.checked; return unitsData.filter(u=>{ if(q && !String(u.name||'').toLowerCase().includes(q)) return false; if(tier!=='ALL' && u.tier!==tier) return false; if(favOnly && !favorites.includes(u.id)) return false; return true; }); }
 
-        /* =====================================================================
-           TOASTS
-           ===================================================================== */
-        function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            const colorClass =
-                type === 'success' ? 'bg-leaf-600 border-leaf-400 text-white' :
-                type === 'info' ? 'bg-carrot-600 border-carrot-400 text-white' :
-                'bg-red-600 border-red-400 text-white';
-            toast.className = 'pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-sm font-semibold flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0 ' + colorClass;
-            const span = document.createElement('span');
-            span.textContent = message;
-            toast.appendChild(span);
-            container.appendChild(toast);
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 2600);
-        }
+function toggleFav(id){ if(favorites.includes(id)) favorites=favorites.filter(x=>x!==id); else favorites.push(id); localStorage.setItem('carrot_td_favs', JSON.stringify(favorites)); renderIndex(); }
 
-        /* =====================================================================
-           TAB NAVIGATION
-           ===================================================================== */
-        function switchTab(tabName) {
-            const tabs = ['index', 'tierlist', 'bestteam', 'updates'];
-            tabs.forEach(t => {
-                const section = document.getElementById('tab-' + t);
-                const btn = document.getElementById('nav-' + t);
-                if (!section || !btn) return;
-                if (t === tabName) {
-                    section.classList.remove('hidden');
-                    btn.className = 'nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 bg-carrot-500 text-white shadow-md shadow-carrot-500/25';
-                } else {
-                    section.classList.add('hidden');
-                    btn.className = 'nav-btn flex-1 sm:flex-none px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-slate-800';
-                }
-            });
-            if (tabName === 'index') renderIndex();
-            if (tabName === 'tierlist') renderTierList();
-            if (tabName === 'bestteam') renderBestTeam();
-            if (tabName === 'updates') {
-                if (!newsLoaded) loadNewsFromCloud();
-                else renderUpdates();
-            }
-        }
+function renderIndex(){ const grid=document.getElementById('units-grid'); if(!grid) return; const filtered=getFilteredUnits(); const badge=document.getElementById('unit-count-badge'); if(badge) badge.textContent=filtered.length; if(filtered.length===0){ grid.innerHTML='<div class="col-span-full py-16 text-center text-slate-400">Brak wyników.</div>'; return; } grid.innerHTML=filtered.map(u=>{ const ts=TIER_COLORS[u.tier]||TIER_COLORS.E; const safeId=safeIdAttr(u.id); const ci=String(u.src||'').trim(); const gv=getUnitGems(u.id); const isFav=favorites.includes(u.id); const pc=ci?`<img src="${escapeHtml(ci)}" alt="${escapeHtml(u.name)}" class="unit-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="unit-placeholder" style="display:none"><span class="font-bold text-carrot-400">${escapeHtml(u.name)}</span></div>`:`<div class="unit-placeholder"><span class="font-bold text-carrot-400">${escapeHtml(u.name)}</span></div>`; const db=isAdmin?`<button type="button" onclick="deleteUnit('${safeId}')" class="absolute bottom-2 right-2 p-1 rounded-lg bg-slate-950/80 text-slate-400 hover:text-red-400 border border-slate-700/60 text-xs">✕</button>`:''; return `<div class="unit-entry"><div class="unit-photo-box">${pc}<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[11px] font-extrabold border ${ts.badge}">${u.tier}</span><button type="button" onclick="toggleFav('${safeId}')" class="absolute top-2 right-2 p-1 rounded-md bg-slate-950/80 text-sm">${isFav?'⭐':'☆'}</button>${db}</div><div class="unit-body-box"><h3 class="text-sm font-bold text-white leading-tight">${escapeHtml(u.name)}</h3><div class="unit-stats-box"><div class="bg-slate-950/70 px-2 py-1 rounded-md flex justify-between"><span class="text-slate-400">DMG</span><span class="font-bold text-carrot-400">${u.damage}</span></div><div class="bg-slate-950/70 px-2 py-1 rounded-md flex justify-between"><span class="text-slate-400">COST</span><span class="font-bold text-leaf-400">$${u.cost}</span></div><div class="bg-slate-950/70 px-2 py-1 rounded-md flex justify-between"><span class="text-slate-400">SPD</span><span class="font-semibold text-slate-200">${escapeHtml(u.speed)}</span></div><div class="bg-slate-950/70 px-2 py-1 rounded-md flex justify-between"><span class="text-slate-400">RNG</span><span class="font-semibold text-slate-200">${u.range}</span></div></div><div class="unit-gems-box"><span>💎</span><span class="gems-value">${formatGems(gv)}</span>${isAdmin?`<button type="button" onclick="openSetGemsModal('${safeId}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">Set</button>`:''}</div></div></div>`; }).join(''); }
 
-        /* =====================================================================
-           INDEX
-           ===================================================================== */
-        function renderIndex() {
-            const grid = document.getElementById('units-grid');
-            if (!grid) return;
-            const searchQuery = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
-            const tierFilter = document.getElementById('tier-filter')?.value || 'ALL';
+function renderBestTeam(){ renderTeamTabs(); const tm=getCurrentTeam(); if(!tm) return; const ni=document.getElementById('team-name-input'); if(ni) ni.value=tm.name; const grid=document.getElementById('team-slots-grid'); if(!grid) return; let tdm=0, tc=0, tg=0, cnt=0; grid.innerHTML=tm.slots.map((uid,idx)=>{ const u=uid?unitsData.find(x=>x.id===uid):null; if(u){ cnt++; tdm+=Number(u.damage)||0; tc+=Number(u.cost)||0; tg+=getUnitGems(u.id); const ts=TIER_COLORS[u.tier]||TIER_COLORS.E; const ci=String(u.src||'').trim(); const gv=getUnitGems(u.id); const img=ci?`<img src="${escapeHtml(ci)}" onerror="this.style.display='none';" class="w-full h-full object-cover">`:`<div class="w-full h-full flex items-center justify-center text-sm text-slate-400">No image</div>`; return `<div class="bg-slate-900 border-2 border-carrot-500/40 rounded-2xl overflow-hidden flex flex-col shadow-lg"><div class="relative h-36 bg-slate-950">${img}<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-black bg-slate-950/80 text-carrot-400 border border-carrot-500/40">SLOT #${idx+1}</span><span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-extrabold border ${ts.badge}">${u.tier}</span></div><div class="p-4 flex-1 flex flex-col justify-between"><div><h3 class="text-base font-bold text-white">${escapeHtml(u.name)}</h3><div class="flex flex-wrap items-center gap-3 text-xs mt-2"><span class="text-carrot-400 font-bold">⚔️ ${u.damage} DMG</span><span class="text-leaf-400 font-bold">💰 $${u.cost}</span><span class="text-sky-400 font-bold">${formatGems(gv)}</span></div></div><div class="flex gap-2 mt-4"><button type="button" onclick="openSelectUnitModal(${idx})" class="flex-1 py-1.5 bg-slate-800 text-xs font-semibold text-white rounded-lg">Zamień</button><button type="button" onclick="removeFromSlot(${idx})" class="px-3 py-1.5 bg-red-500/15 text-xs font-semibold text-red-400 rounded-lg">Usuń</button></div></div></div>`; } else { return `<button type="button" onclick="openSelectUnitModal(${idx})" class="group min-h-[240px] bg-slate-900/40 hover:bg-slate-900 border-2 border-dashed border-slate-700 hover:border-carrot-500 rounded-2xl flex flex-col items-center justify-center p-6 cursor-pointer"><div class="w-12 h-12 rounded-2xl bg-slate-800 group-hover:bg-carrot-500/20 flex items-center justify-center mb-3"><span class="text-2xl text-slate-400 group-hover:text-carrot-400">+</span></div><span class="text-sm font-bold text-slate-300 group-hover:text-white">Slot #${idx+1}</span><span class="text-xs text-slate-500 mt-1">Kliknij, aby wybrać</span></button>`; } }).join(''); const avg=cnt>0?Math.round(tc/cnt):0; document.getElementById('stat-team-count').textContent=cnt+' / '+MAX_TEAM_SLOTS; document.getElementById('stat-total-dmg').textContent=tdm.toLocaleString(); document.getElementById('stat-avg-cost').textContent='$'+avg.toLocaleString(); document.getElementById('stat-total-gems').textContent=formatGems(tg); }
+function renderTeamTabs(){ const c=document.getElementById('team-tabs'); if(!c) return; c.innerHTML=savedTeams.map(tm=>{ const active=tm.id===currentTeamId; const cls=active?'px-4 py-2 rounded-xl text-xs font-bold bg-carrot-500 text-white':'px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700'; return `<button type="button" onclick="switchTeam('${safeIdAttr(tm.id)}')" class="${cls}">${escapeHtml(tm.name)}</button>`; }).join(''); }
+function switchTeam(id){ if(!savedTeams.find(x=>x.id===id)) return; currentTeamId=id; saveTeamsData(); renderBestTeam(); }
+function createNewTeam(){ const id='team-'+Date.now(); const name='Team '+(savedTeams.length+1); savedTeams.push({id,name,slots:makeEmptySlots()}); currentTeamId=id; saveTeamsData(); renderBestTeam(); showToast('Utworzono '+name,'success'); }
+function renameCurrentTeam(){ const inp=document.getElementById('team-name-input'); const nn=(inp?.value||'').trim(); if(!nn){ showToast('Pusta nazwa','error'); return; } const tm=getCurrentTeam(); if(!tm) return; tm.name=nn; saveTeamsData(); renderBestTeam(); showToast('Zmieniono nazwę','success'); }
+function deleteCurrentTeam(){ if(savedTeams.length<=1){ showToast('Min. 1 team','error'); return; } const tm=getCurrentTeam(); if(!tm) return; if(!confirm('Usunąć "'+tm.name+'"?')) return; savedTeams=savedTeams.filter(x=>x.id!==tm.id); currentTeamId=savedTeams[0].id; saveTeamsData(); renderBestTeam(); showToast('Usunięto team','info'); }
+function copyTeamLink(){ const tm=getCurrentTeam(); if(!tm) return; const ids=tm.slots.map(x=>x||'-').join(','); const url=location.origin+location.pathname+'?team='+encodeURIComponent(ids); navigator.clipboard.writeText(url).then(()=>showToast('Link skopiowany','success')).catch(()=>showToast(url,'info')); }
 
-            const filtered = unitsData.filter(u => {
-                const nameMatch = String(u.name || '').toLowerCase().includes(searchQuery);
-                const matchesTier = tierFilter === 'ALL' || u.tier === tierFilter;
-                return nameMatch && matchesTier;
-            });
+function openSelectUnitModal(slotIndex){ if(slotIndex<0||slotIndex>=MAX_TEAM_SLOTS) return; activeSlotIndex=slotIndex; const label=document.getElementById('selecting-slot-label'); if(label) label.textContent='#'+(slotIndex+1); const list=document.getElementById('modal-units-list'); if(!list) return; if(unitsData.length===0){ list.innerHTML='<p class="col-span-full text-center text-slate-400 text-sm py-8">Brak jednostek.</p>'; } else { list.innerHTML=unitsData.map(u=>{ const ts=TIER_COLORS[u.tier]||TIER_COLORS.E; const ci=String(u.src||'').trim(); const gv=getUnitGems(u.id); const safeId=safeIdAttr(u.id); const img=ci?`<img src="${escapeHtml(ci)}" onerror="this.style.display='none';" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">`:`<div class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-carrot-400 flex-shrink-0">${u.tier}</div>`; return `<button type="button" onclick="assignUnitToSlot('${safeId}')" class="text-left bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-carrot-500 rounded-xl p-2.5 flex items-center gap-3 transition-all cursor-pointer">${img}<div class="min-w-0 flex-1"><div class="flex justify-between gap-1"><p class="text-sm font-bold text-white truncate">${escapeHtml(u.name)}</p><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${ts.badge}">${u.tier}</span></div><p class="text-xs text-slate-400 mt-0.5">${u.damage} DMG • $${u.cost} • ${formatGems(gv)}</p></div></button>`; }).join(''); } const m=document.getElementById('select-unit-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeSelectUnitModal(){ const m=document.getElementById('select-unit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); activeSlotIndex=null; }
+function assignUnitToSlot(unitId){ if(activeSlotIndex===null) return; const tm=getCurrentTeam(); if(!tm) return; tm.slots[activeSlotIndex]=unitId; saveTeamsData(); closeSelectUnitModal(); renderBestTeam(); showToast('Dodano do slotu!','success'); }
+function removeFromSlot(i){ if(i<0||i>=MAX_TEAM_SLOTS) return; const tm=getCurrentTeam(); if(!tm) return; tm.slots[i]=null; saveTeamsData(); renderBestTeam(); showToast('Slot wyczyszczony','info'); }
 
-            const badge = document.getElementById('unit-count-badge');
-            if (badge) badge.textContent = filtered.length + ' ' + (filtered.length === 1 ? 'Unit' : 'Units');
+function renderTierList(){ const c=document.getElementById('tier-list-container'); if(!c) return; const se=document.getElementById('tier-stats'); if(se) se.innerHTML=TIERS.map(tier=>`<div class="bg-slate-900/60 rounded-lg p-2 text-center"><span class="text-slate-400">${tier}:</span> <span class="font-bold text-white">${unitsData.filter(u=>u.tier===tier).length}</span></div>`).join(''); c.innerHTML=TIERS.map(tier=>{ const style=TIER_COLORS[tier]||TIER_COLORS.E; const inT=unitsData.filter(u=>u.tier===tier); const uh=inT.length===0?'<span class="text-xs text-slate-500 italic px-2">Upuść tutaj</span>':inT.map(u=>{ const safeId=safeIdAttr(u.id); const ci=String(u.src||'').trim(); const gv=getUnitGems(u.id); const img=ci?`<img src="${escapeHtml(ci)}" onerror="this.style.display='none';" class="w-11 h-11 rounded-lg object-cover pointer-events-none">`:`<div class="w-11 h-11 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-carrot-400 pointer-events-none">${u.tier}</div>`; return `<div draggable="${isAdmin?'true':'false'}" ondragstart="handleDragStart(event,'${safeId}')" ondragend="handleDragEnd(event)" onclick="handleUnitClick('${safeId}')" class="tier-card group cursor-pointer active:cursor-grabbing flex items-center gap-2.5 bg-slate-950 border border-slate-700 hover:border-carrot-500 rounded-xl p-2 pr-3 shadow-md transition-all no-select">${img}<div class="pointer-events-none"><p class="text-xs font-bold text-white group-hover:text-carrot-400">${escapeHtml(u.name)}</p><p class="text-[10px] text-slate-400">${u.damage} DMG • ${formatGems(gv)}</p></div></div>`; }).join(''); return `<div class="flex flex-col sm:flex-row rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70"><div class="w-full sm:w-24 flex-shrink-0 ${style.bg} ${style.text} flex items-center justify-center py-3 sm:py-0 font-black text-3xl">${tier}</div><div class="tier-dropzone flex-1 p-3 min-h-[96px] flex flex-wrap gap-3 items-center border-2 border-transparent" data-tier="${tier}" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event,'${tier}')">${uh}</div></div>`; }).join(''); }
+function handleUnitClick(id){ if(!isAdmin) return; if(justDragged){ justDragged=false; return; } openChangeTierModal(id); }
+function handleDragStart(e,id){ if(!isAdmin){ e.preventDefault(); return; } draggedUnitId=id; justDragged=true; e.currentTarget.classList.add('dragging'); if(e.dataTransfer){ e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',id); }catch(err){} } }
+function handleDragEnd(e){ e.currentTarget?.classList.remove('dragging'); document.querySelectorAll('.tier-dropzone').forEach(el=>el.classList.remove('drag-over')); draggedUnitId=null; setTimeout(()=>{ justDragged=false; },50); }
+function handleDragOver(e){ if(!isAdmin) return; e.preventDefault(); e.currentTarget.classList.add('drag-over'); }
+function handleDragLeave(e){ e.currentTarget.classList.remove('drag-over'); }
+async function handleDrop(e,newTier){ e.preventDefault(); e.currentTarget.classList.remove('drag-over'); if(!isAdmin) return; let unitId=draggedUnitId; if(!unitId && e.dataTransfer){ try{ unitId=e.dataTransfer.getData('text/plain'); }catch(err){} } if(!unitId) return; const u=unitsData.find(x=>x.id===unitId); if(u && u.tier!==newTier){ u.tier=newTier; saveUnitsData(); renderTierList(); showToast('Przeniesiono '+u.name+' → '+newTier,'info'); logAdmin('Tier '+u.name+' → '+newTier); } draggedUnitId=null; }
+function openChangeTierModal(id){ if(!isAdmin) return; const u=unitsData.find(x=>x.id===id); if(!u) return; activeTierUnitId=id; document.getElementById('tier-modal-unit-name').textContent=u.name+' ('+u.tier+')'; const m=document.getElementById('change-tier-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeChangeTierModal(){ const m=document.getElementById('change-tier-modal'); m.classList.add('hidden'); m.classList.remove('flex'); activeTierUnitId=null; }
+function setUnitTier(nt){ if(!requireAdmin()) return; const u=unitsData.find(x=>x.id===activeTierUnitId); if(!u) return; u.tier=nt; saveUnitsData(); closeChangeTierModal(); renderTierList(); showToast('Tier zmieniony','info'); logAdmin('Tier '+u.name+' → '+nt); }
+async function resetToDefaults(){ if(!requireAdmin()) return; if(!confirm('Reset wszystkiego?')) return; unitsData=JSON.parse(JSON.stringify(defaultUnitsData)); savedTeams=[{id:'team-default',name:'Main Team',slots:makeEmptySlots()}]; currentTeamId='team-default'; gemsCloud={}; saveUnitsData(); saveGemsLocal(); saveTeamsData(); renderTierList(); renderBestTeam(); showToast('Reset OK','success'); logAdmin('Reset'); }
 
-            if (filtered.length === 0) {
-                grid.innerHTML = '<div class="col-span-full py-16 text-center bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl"><p class="text-slate-400 text-base font-medium">No units found matching your filter.</p></div>';
-                return;
-            }
+function openAddUnitModal(){ if(!requireAdmin()) return; const m=document.getElementById('add-unit-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeAddUnitModal(){ const m=document.getElementById('add-unit-modal'); m.classList.add('hidden'); m.classList.remove('flex'); document.getElementById('add-unit-form')?.reset(); }
+async function handleAddUnit(e){ e.preventDefault(); if(!requireAdmin()) return; const name=document.getElementById('new-name').value.trim(); if(!name){ showToast('Nazwa wymagana','error'); return; } let spd=document.getElementById('new-speed').value.trim()||'1.2s'; if(!/s$/.test(spd)) spd+='s'; const nu={id:'unit-'+Date.now(),name,tier:document.getElementById('new-tier').value,src:document.getElementById('new-image').value.trim(),damage:Number(document.getElementById('new-damage').value)||0,speed:spd,range:document.getElementById('new-range').value.trim()||'15',cost:Number(document.getElementById('new-cost').value)||0,gems:Number(document.getElementById('new-gems').value)||0}; unitsData.unshift(nu); gemsCloud[nu.id]=nu.gems; saveUnitsData(); saveGemsLocal(); await saveCloudData(); closeAddUnitModal(); renderIndex(); showToast('Dodano '+name,'success'); logAdmin('Dodano: '+name); }
+async function deleteUnit(id){ if(!requireAdmin()) return; const u=unitsData.find(x=>x.id===id); if(!u) return; if(!confirm('Usunąć "'+u.name+'"?')) return; unitsData=unitsData.filter(x=>x.id!==id); delete gemsCloud[id]; savedTeams.forEach(t=>t.slots=t.slots.map(x=>x===id?null:x)); saveUnitsData(); saveGemsLocal(); saveTeamsData(); await saveCloudData(); renderIndex(); showToast('Usunięto','info'); logAdmin('Usunięto: '+u.name); }
+function openSetGemsModal(id){ if(!requireAdmin()) return; const u=unitsData.find(x=>x.id===id); if(!u) return; activeGemsUnitId=id; document.getElementById('gems-modal-unit-name').textContent=u.name; document.getElementById('gems-modal-input').value=getUnitGems(id); const m=document.getElementById('set-gems-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeSetGemsModal(){ const m=document.getElementById('set-gems-modal'); m.classList.add('hidden'); m.classList.remove('flex'); activeGemsUnitId=null; }
+async function saveGemsValue(){ if(!requireAdmin()||!activeGemsUnitId) return; const val=Number(document.getElementById('gems-modal-input').value)||0; const u=unitsData.find(x=>x.id===activeGemsUnitId); if(!u) return; u.gems=val; gemsCloud[activeGemsUnitId]=val; saveUnitsData(); saveGemsLocal(); await saveCloudData(); closeSetGemsModal(); renderIndex(); showToast('Gems zapisane 💎','success'); logAdmin('Gems '+u.name+': '+val); }
 
-            grid.innerHTML = filtered.map(unit => {
-                const tierStyle = TIER_COLORS[unit.tier] || TIER_COLORS.E;
-                const safeId = safeIdAttr(unit.id);
-                const cleanImg = String(unit.src || '').trim();
+function renderUpdates(page){ if(page) newsPage = page; const l=document.getElementById('updates-list'); if(!l) return; const q=(document.getElementById('news-search')?.value||'').toLowerCase(); const cat=(document.getElementById('news-cat-filter')?.value||'ALL'); let filtered=updateNotes.filter(n=>{ const txt = (String(n.title||'')+' '+String(n.body||'')).toLowerCase(); if(q && !txt.includes(q)) return false; if(cat!=='ALL' && (n.category||'update')!==cat) return false; return true; }); filtered.sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0)); if(filtered.length===0){ l.innerHTML='<div class="py-10 text-center text-slate-400">Brak newsów.</div>'; const pag=document.getElementById('news-pagination'); if(pag) pag.innerHTML=''; return; } const totalPages=Math.max(1,Math.ceil(filtered.length/NEWS_PER_PAGE)); if(newsPage>totalPages) newsPage=totalPages; const start=(newsPage-1)*NEWS_PER_PAGE; const pageItems=filtered.slice(start, start+NEWS_PER_PAGE); l.innerHTML=pageItems.map(n=>{ const delBtn=isAdmin?`<button type="button" onclick="deleteUpdateNote('${safeIdAttr(n.id)}')" title="Usuń news" class="text-slate-400 hover:text-red-400 p-1.5 rounded-lg hover:bg-slate-800 flex-shrink-0">✕</button>`:''; const ci=String(n.image||'').trim(); const ih=ci?`<div class="mb-3 rounded-xl overflow-hidden border border-slate-800 bg-slate-950"><img src="${escapeHtml(ci)}" class="w-full max-h-80 object-contain"></div>`:''; const pin = n.pinned ? '<span class="text-[10px] bg-carrot-500/20 text-carrot-400 px-2 py-0.5 rounded">📌</span>' : ''; const catBadge = `<span class="text-[10px] bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded">${escapeHtml(n.category||'update')}</span>`; const rx = reactionsCloud[n.id] || {up:0, down:0, heart:0}; const cm = commentsCloud[n.id] || []; const commentsHtml = cm.map(c=>`<div class="text-xs bg-slate-950 rounded p-2"><b class="text-carrot-400">${escapeHtml(c.nick)}</b>: ${escapeHtml(c.text)}</div>`).join(''); return `<article class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg"><div class="flex justify-between gap-3 mb-2"><div class="min-w-0"><h4 class="text-lg font-bold text-white leading-tight">${pin} ${catBadge} ${escapeHtml(n.title)}</h4><p class="text-[11px] text-slate-500">${escapeHtml(n.date||'')}</p></div>${delBtn}</div>${ih}${n.body?`<p class="text-sm text-slate-300 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.body)}</p>`:''}<div class="flex gap-2 mt-3 text-xs"><button type="button" onclick="react('${safeIdAttr(n.id)}','up')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700">👍 ${rx.up||0}</button><button type="button" onclick="react('${safeIdAttr(n.id)}','down')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700">👎 ${rx.down||0}</button><button type="button" onclick="react('${safeIdAttr(n.id)}','heart')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700">❤️ ${rx.heart||0}</button></div><div class="mt-3 border-t border-slate-800 pt-3"><div class="space-y-1 mb-2">${commentsHtml}</div><div class="flex gap-2"><input id="comment-${safeIdAttr(n.id)}" type="text" placeholder="Komentarz..." class="flex-1 px-2 py-1 bg-slate-950 border border-slate-700 rounded text-xs text-white"><button type="button" onclick="addComment('${safeIdAttr(n.id)}')" class="px-2 py-1 bg-leaf-600 text-white text-xs rounded">+</button></div></div></article>`; }).join(''); const pag=document.getElementById('news-pagination'); if(pag){ if(totalPages>1){ pag.innerHTML=Array.from({length:totalPages},(_,i)=>`<button type="button" onclick="renderUpdates(${i+1})" class="px-3 py-1 rounded ${newsPage===i+1?'bg-carrot-500 text-white':'bg-slate-800 text-slate-300'}">${i+1}</button>`).join(''); } else pag.innerHTML=''; } }
+function react(id,type){ if(!reactionsCloud[id]) reactionsCloud[id]={up:0,down:0,heart:0}; reactionsCloud[id][type]=(reactionsCloud[id][type]||0)+1; saveCloudData().then(()=>renderUpdates()); }
+async function addComment(id){ const inp=document.getElementById('comment-'+safeIdAttr(id)); const text=inp?.value.trim(); if(!text) return; const nick=prompt('Nick:','Anonim')||'Anonim'; if(!commentsCloud[id]) commentsCloud[id]=[]; commentsCloud[id].push({nick,text,date:new Date().toLocaleString()}); await saveCloudData(); renderUpdates(); }
+async function addUpdateNote(){ if(!requireAdmin()) return; const title=(document.getElementById('update-title-input')?.value||'').trim(); const body=(document.getElementById('update-body-input')?.value||'').trim(); const image=(document.getElementById('update-image-input')?.value||'').trim(); const category=document.getElementById('update-cat-input')?.value||'update'; const pinned=!!document.getElementById('update-pinned-input')?.checked; if(!title){ showToast('Tytuł wymagany','error'); return; } updateNotes.unshift({id:'note-'+Date.now(),title,body,image,category,pinned,date:new Date().toLocaleString()}); const ok=await saveCloudData(); if(ok){ ['update-title-input','update-body-input','update-image-input'].forEach(id=>document.getElementById(id).value=''); document.getElementById('update-pinned-input').checked=false; renderUpdates(1); showToast('News dodany ✅','success'); logAdmin('News: '+title); } }
+async function deleteUpdateNote(id){ if(!requireAdmin()) return; if(!confirm('Usunąć ten news?')) return; updateNotes = updateNotes.filter(n=>n.id!==id); delete reactionsCloud[id]; delete commentsCloud[id]; const ok=await saveCloudData(); if(ok){ renderUpdates(); showToast('News usunięty','info'); logAdmin('Usunięto news'); } }
 
-                const photoContent = cleanImg
-                    ? `<img src="${escapeHtml(cleanImg)}" alt="${escapeHtml(unit.name)}" class="unit-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                       <div class="unit-placeholder" style="display:none;">
-                           <span class="font-bold text-carrot-400 mb-1">${escapeHtml(unit.name)}</span>
-                           <span>Missing file: ${escapeHtml(cleanImg)}</span>
-                       </div>`
-                    : `<div class="unit-placeholder">
-                           <span class="font-bold text-carrot-400 mb-1">${escapeHtml(unit.name)}</span>
-                           <span>No image added yet</span>
-                       </div>`;
-
-                const deleteBtn = isAdmin
-                    ? `<button type="button" onclick="deleteUnit('${safeId}')" title="Delete Unit" class="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-950/80 text-slate-400 hover:text-red-400 hover:bg-slate-900 border border-slate-700/60 transition-colors">✕</button>`
-                    : '';
-
-                return `
-                    <div class="unit-entry unit-${safeId}">
-                        <div class="unit-photo-box">
-                            ${photoContent}
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-extrabold border backdrop-blur-md ${tierStyle.badge}">${escapeHtml(unit.tier)} TIER</span>
-                            ${deleteBtn}
-                        </div>
-
-                        <div class="unit-body-box">
-                            <div class="unit-title-box">
-                                <h3 class="text-lg font-bold text-white leading-tight">${escapeHtml(unit.name)}</h3>
-                            </div>
-
-                            <div class="unit-stats-box">
-                                <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg flex items-center justify-between"><span class="text-slate-400">DMG</span><span class="font-bold text-carrot-400">${escapeHtml(unit.damage)}</span></div>
-                                <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg flex items-center justify-between"><span class="text-slate-400">COST</span><span class="font-bold text-leaf-400">$${escapeHtml(unit.cost)}</span></div>
-                                <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg flex items-center justify-between"><span class="text-slate-400">SPD</span><span class="font-semibold text-slate-200">${escapeHtml(unit.speed || '1.0s')}</span></div>
-                                <div class="bg-slate-950/70 px-2.5 py-1.5 rounded-lg flex items-center justify-between"><span class="text-slate-400">RNG</span><span class="font-semibold text-slate-200">${escapeHtml(unit.range || 15)}</span></div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function openAddUnitModal() {
-            if (!requireAdmin()) return;
-            const m = document.getElementById('add-unit-modal');
-            if (!m) return;
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeAddUnitModal() {
-            const m = document.getElementById('add-unit-modal');
-            if (!m) return;
-            m.classList.add('hidden'); m.classList.remove('flex');
-            document.getElementById('add-unit-form')?.reset();
-        }
-
-        function handleAddUnit(e) {
-            e.preventDefault();
-            if (!requireAdmin()) return;
-            const name = document.getElementById('new-name').value.trim();
-            if (!name) { showToast('Unit name is required.', 'error'); return; }
-            if (unitsData.some(u => String(u.name).toLowerCase() === name.toLowerCase())) {
-                showToast('A unit with that name already exists.', 'error'); return;
-            }
-            const newUnit = {
-                id: 'unit-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
-                name,
-                tier: document.getElementById('new-tier').value,
-                src: document.getElementById('new-image').value.trim(),
-                damage: Number(document.getElementById('new-damage').value) || 0,
-                speed: document.getElementById('new-speed').value.trim() || '1.0s',
-                range: document.getElementById('new-range').value.trim() || '15',
-                cost: Number(document.getElementById('new-cost').value) || 0
-            };
-            unitsData.unshift(newUnit);
-            saveUnitsData();
-            closeAddUnitModal();
-            renderIndex();
-            showToast('Added ' + name + ' to the Index!', 'success');
-        }
-
-        function deleteUnit(unitId) {
-            if (!requireAdmin()) return;
-            const unit = unitsData.find(u => u.id === unitId);
-            if (!unit) return;
-            if (!confirm('Delete "' + unit.name + '" from the Index?')) return;
-            unitsData = unitsData.filter(u => u.id !== unitId);
-            savedTeams.forEach(t => { t.slots = t.slots.map(id => id === unitId ? null : id); });
-            saveUnitsData();
-            saveTeamsData();
-            renderIndex();
-            showToast('Removed ' + unit.name, 'info');
-        }
-
-        /* =====================================================================
-           TIER LIST
-           ===================================================================== */
-        function renderTierList() {
-            const container = document.getElementById('tier-list-container');
-            if (!container) return;
-
-            container.innerHTML = TIERS.map(tier => {
-                const style = TIER_COLORS[tier] || TIER_COLORS.E;
-                const unitsInTier = unitsData.filter(u => u.tier === tier);
-                const unitsHtml = unitsInTier.length === 0
-                    ? `<span class="text-xs text-slate-500 italic px-2">Drop units here for ${escapeHtml(tier)} Tier</span>`
-                    : unitsInTier.map(u => {
-                        const safeId = safeIdAttr(u.id);
-                        const cleanImg = String(u.src || '').trim();
-                        const imgTag = cleanImg
-                            ? `<img src="${escapeHtml(cleanImg)}" alt="${escapeHtml(u.name)}" onerror="this.style.display='none';" class="w-11 h-11 rounded-lg object-cover pointer-events-none">`
-                            : `<div class="w-11 h-11 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-carrot-400 pointer-events-none">${escapeHtml(u.tier)}</div>`;
-                        return `
-                            <div draggable="${isAdmin ? 'true' : 'false'}"
-                                 ondragstart="handleDragStart(event, '${safeId}')"
-                                 ondragend="handleDragEnd(event)"
-                                 onclick="handleUnitClick('${safeId}')"
-                                 class="tier-card group cursor-pointer active:cursor-grabbing flex items-center gap-2.5 bg-slate-950 border border-slate-700 hover:border-carrot-500 rounded-xl p-2 pr-3 shadow-md transition-all no-select">
-                                ${imgTag}
-                                <div class="pointer-events-none">
-                                    <p class="text-xs font-bold text-white group-hover:text-carrot-400 leading-tight">${escapeHtml(u.name)}</p>
-                                    <p class="text-[10px] text-slate-400 font-medium">${escapeHtml(u.damage)} DMG</p>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                return `
-                    <div class="flex flex-col sm:flex-row rounded-2xl overflow-hidden border border-slate-800 bg-slate-900/70">
-                        <div class="w-full sm:w-24 flex-shrink-0 ${style.bg} ${style.text} flex items-center justify-center py-3 sm:py-0 font-black text-3xl select-none shadow-inner">${escapeHtml(tier)}</div>
-                        <div class="tier-dropzone flex-1 p-3 min-h-[96px] flex flex-wrap gap-3 items-center border-2 border-transparent transition-colors"
-                             data-tier="${escapeHtml(tier)}"
-                             ondragover="handleDragOver(event)"
-                             ondragleave="handleDragLeave(event)"
-                             ondrop="handleDrop(event, '${escapeHtml(tier)}')">
-                            ${unitsHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function handleUnitClick(unitId) {
-            if (!isAdmin) return;
-            if (justDragged) { justDragged = false; return; }
-            openChangeTierModal(unitId);
-        }
-        function handleDragStart(e, unitId) {
-            if (!isAdmin) { e.preventDefault(); return; }
-            draggedUnitId = unitId;
-            justDragged = true;
-            e.currentTarget.classList.add('dragging');
-            if (e.dataTransfer) {
-                e.dataTransfer.effectAllowed = 'move';
-                try { e.dataTransfer.setData('text/plain', unitId); } catch (err) {}
-            }
-        }
-        function handleDragEnd(e) {
-            e.currentTarget?.classList.remove('dragging');
-            document.querySelectorAll('.tier-dropzone').forEach(el => el.classList.remove('drag-over'));
-            draggedUnitId = null;
-            setTimeout(() => { justDragged = false; }, 50);
-        }
-        function handleDragOver(e) {
-            if (!isAdmin) return;
-            e.preventDefault();
-            if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-            e.currentTarget.classList.add('drag-over');
-        }
-        function handleDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
-        function handleDrop(e, newTier) {
-            e.preventDefault();
-            e.currentTarget.classList.remove('drag-over');
-            if (!isAdmin) return;
-            let unitId = draggedUnitId;
-            if (!unitId && e.dataTransfer) {
-                try { unitId = e.dataTransfer.getData('text/plain'); } catch (err) {}
-            }
-            if (!unitId) return;
-            const unit = unitsData.find(u => u.id === unitId);
-            if (unit && unit.tier !== newTier) {
-                unit.tier = newTier;
-                saveUnitsData();
-                renderTierList();
-                showToast('Moved ' + unit.name + ' to ' + newTier + ' Tier', 'info');
-            }
-            draggedUnitId = null;
-        }
-
-        function openChangeTierModal(unitId) {
-            if (!isAdmin) return;
-            const unit = unitsData.find(u => u.id === unitId);
-            if (!unit) return;
-            activeTierUnitId = unitId;
-            document.getElementById('tier-modal-unit-name').textContent = unit.name + ' (Current ' + unit.tier + ')';
-            const m = document.getElementById('change-tier-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeChangeTierModal() {
-            const m = document.getElementById('change-tier-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            activeTierUnitId = null;
-        }
-        function setUnitTier(newTier) {
-            if (!requireAdmin()) return;
-            const unit = unitsData.find(u => u.id === activeTierUnitId);
-            if (!unit) return;
-            unit.tier = newTier;
-            saveUnitsData();
-            closeChangeTierModal();
-            renderTierList();
-            showToast('Moved ' + unit.name + ' to ' + newTier + ' Tier', 'info');
-        }
-
-        function resetToDefaults() {
-            if (!requireAdmin()) return;
-            if (!confirm('Reset all units, teams, and tier list to defaults? This cannot be undone.')) return;
-            unitsData = JSON.parse(JSON.stringify(defaultUnitsData));
-            savedTeams = [{ id: 'team-default', name: 'Main Team', slots: makeEmptySlots() }];
-            currentTeamId = 'team-default';
-            saveUnitsData();
-            saveTeamsData();
-            renderTierList();
-            renderBestTeam();
-            showToast('Default Carrot TD data restored!', 'success');
-        }
-
-        /* =====================================================================
-           BEST TEAM
-           ===================================================================== */
-        function renderBestTeam() {
-            renderTeamTabs();
-            const team = getCurrentTeam();
-            if (!team) return;
-
-            const nameInput = document.getElementById('team-name-input');
-            if (nameInput) nameInput.value = team.name;
-
-            const grid = document.getElementById('team-slots-grid');
-            if (!grid) return;
-
-            let totalDmg = 0, totalCost = 0, count = 0;
-
-            grid.innerHTML = team.slots.map((unitId, idx) => {
-                const unit = unitId ? unitsData.find(u => u.id === unitId) : null;
-                if (unit) {
-                    count++;
-                    totalDmg += Number(unit.damage) || 0;
-                    totalCost += Number(unit.cost) || 0;
-                    const tierStyle = TIER_COLORS[unit.tier] || TIER_COLORS.E;
-                    const cleanImg = String(unit.src || '').trim();
-                    const imgTag = cleanImg
-                        ? `<img src="${escapeHtml(cleanImg)}" alt="${escapeHtml(unit.name)}" onerror="this.style.display='none';" class="w-full h-full object-cover">`
-                        : `<div class="w-full h-full flex items-center justify-center text-sm font-bold text-slate-400">No image</div>`;
-                    return `
-                        <div class="bg-slate-900 border-2 border-carrot-500/40 rounded-2xl overflow-hidden flex flex-col shadow-lg">
-                            <div class="relative h-36 bg-slate-950">
-                                ${imgTag}
-                                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[11px] font-black bg-slate-950/80 text-carrot-400 border border-carrot-500/40">SLOT #${idx + 1}</span>
-                                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md text-[11px] font-extrabold border ${tierStyle.badge}">${escapeHtml(unit.tier)}</span>
-                            </div>
-                            <div class="p-4 flex-1 flex flex-col justify-between">
-                                <div>
-                                    <h3 class="text-base font-bold text-white">${escapeHtml(unit.name)}</h3>
-                                    <div class="flex items-center gap-3 text-xs mt-2">
-                                        <span class="text-carrot-400 font-bold">⚔️ ${escapeHtml(unit.damage)} DMG</span>
-                                        <span class="text-leaf-400 font-bold">💰 $${escapeHtml(unit.cost)}</span>
-                                    </div>
-                                </div>
-                                <div class="flex gap-2 mt-4">
-                                    <button type="button" onclick="openSelectUnitModal(${idx})" class="flex-1 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white rounded-lg">Swap Unit</button>
-                                    <button type="button" onclick="removeFromSlot(${idx})" class="px-3 py-1.5 bg-red-500/15 hover:bg-red-500/30 text-xs font-semibold text-red-400 rounded-lg">Remove</button>
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    return `
-                        <button type="button" onclick="openSelectUnitModal(${idx})" class="group min-h-[240px] bg-slate-900/40 hover:bg-slate-900 border-2 border-dashed border-slate-700 hover:border-carrot-500 rounded-2xl flex flex-col items-center justify-center p-6 transition-all cursor-pointer">
-                            <div class="w-12 h-12 rounded-2xl bg-slate-800 group-hover:bg-carrot-500/20 flex items-center justify-center mb-3 transition-colors">
-                                <span class="text-2xl text-slate-400 group-hover:text-carrot-400">+</span>
-                            </div>
-                            <span class="text-sm font-bold text-slate-300 group-hover:text-white">Slot #${idx + 1}</span>
-                            <span class="text-xs text-slate-500 mt-1">Click to choose from Index</span>
-                        </button>
-                    `;
-                }
-            }).join('');
-
-            const avgCost = count > 0 ? Math.round(totalCost / count) : 0;
-            document.getElementById('stat-team-count').textContent = count + ' / ' + MAX_TEAM_SLOTS;
-            document.getElementById('stat-total-dmg').textContent = totalDmg.toLocaleString();
-            document.getElementById('stat-avg-cost').textContent = '$' + avgCost.toLocaleString();
-            document.getElementById('stat-total-cost').textContent = '$' + totalCost.toLocaleString();
-        }
-
-        function renderTeamTabs() {
-            const container = document.getElementById('team-tabs');
-            if (!container) return;
-            container.innerHTML = savedTeams.map(t => {
-                const active = t.id === currentTeamId;
-                const cls = active
-                    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-carrot-500 text-white shadow-md shadow-carrot-500/25 border border-carrot-500'
-                    : 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700';
-                const safeId = safeIdAttr(t.id);
-                return `<button type="button" onclick="switchTeam('${safeId}')" class="${cls}">${escapeHtml(t.name)}</button>`;
-            }).join('');
-        }
-
-        function switchTeam(teamId) {
-            if (!savedTeams.find(t => t.id === teamId)) return;
-            currentTeamId = teamId;
-            saveTeamsData();
-            renderBestTeam();
-        }
-
-        function createNewTeam() {
-            const id = 'team-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
-            const name = 'Team ' + (savedTeams.length + 1);
-            savedTeams.push({ id, name, slots: makeEmptySlots() });
-            currentTeamId = id;
-            saveTeamsData();
-            renderBestTeam();
-            showToast('Created ' + name, 'success');
-        }
-
-        function renameCurrentTeam() {
-            const input = document.getElementById('team-name-input');
-            const newName = (input?.value || '').trim();
-            if (!newName) { showToast('Team name cannot be empty.', 'error'); return; }
-            const team = getCurrentTeam();
-            if (!team) return;
-            team.name = newName;
-            saveTeamsData();
-            renderBestTeam();
-            showToast('Team renamed to ' + newName, 'success');
-        }
-
-        function deleteCurrentTeam() {
-            if (savedTeams.length <= 1) { showToast('You must keep at least one team.', 'error'); return; }
-            const team = getCurrentTeam();
-            if (!team) return;
-            if (!confirm('Delete team "' + team.name + '"?')) return;
-            savedTeams = savedTeams.filter(t => t.id !== team.id);
-            currentTeamId = savedTeams[0].id;
-            saveTeamsData();
-            renderBestTeam();
-            showToast('Deleted ' + team.name, 'info');
-        }
-
-        function openSelectUnitModal(slotIndex) {
-            if (slotIndex < 0 || slotIndex >= MAX_TEAM_SLOTS) return;
-            activeSlotIndex = slotIndex;
-            document.getElementById('selecting-slot-label').textContent = '#' + (slotIndex + 1);
-            const list = document.getElementById('modal-units-list');
-            if (unitsData.length === 0) {
-                list.innerHTML = '<p class="col-span-full text-center text-slate-400 text-sm py-8">No units in the Index yet.</p>';
-            } else {
-                list.innerHTML = unitsData.map(unit => {
-                    const tierStyle = TIER_COLORS[unit.tier] || TIER_COLORS.E;
-                    const cleanImg = String(unit.src || '').trim();
-                    const imgTag = cleanImg
-                        ? `<img src="${escapeHtml(cleanImg)}" alt="${escapeHtml(unit.name)}" onerror="this.style.display='none';" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">`
-                        : `<div class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center text-xs font-bold text-carrot-400 flex-shrink-0">${escapeHtml(unit.tier)}</div>`;
-                    const safeId = safeIdAttr(unit.id);
-                    return `
-                        <button type="button" onclick="assignUnitToSlot('${safeId}')" class="text-left bg-slate-950 hover:bg-slate-800 border border-slate-800 hover:border-carrot-500 rounded-xl p-2.5 flex items-center gap-3 transition-all">
-                            ${imgTag}
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center justify-between gap-1">
-                                    <p class="text-sm font-bold text-white truncate">${escapeHtml(unit.name)}</p>
-                                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded border ${tierStyle.badge}">${escapeHtml(unit.tier)}</span>
-                                </div>
-                                <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(unit.damage)} DMG • $${escapeHtml(unit.cost)}</p>
-                            </div>
-                        </button>
-                    `;
-                }).join('');
-            }
-            const m = document.getElementById('select-unit-modal');
-            m.classList.remove('hidden'); m.classList.add('flex');
-        }
-        function closeSelectUnitModal() {
-            const m = document.getElementById('select-unit-modal');
-            m.classList.add('hidden'); m.classList.remove('flex');
-            activeSlotIndex = null;
-        }
-        function assignUnitToSlot(unitId) {
-            if (activeSlotIndex === null) return;
-            const team = getCurrentTeam();
-            if (!team) return;
-            team.slots[activeSlotIndex] = unitId;
-            saveTeamsData();
-            closeSelectUnitModal();
-            renderBestTeam();
-            showToast('Slot updated!', 'success');
-        }
-        function removeFromSlot(slotIndex) {
-            if (slotIndex < 0 || slotIndex >= MAX_TEAM_SLOTS) return;
-            const team = getCurrentTeam();
-            if (!team) return;
-            team.slots[slotIndex] = null;
-            saveTeamsData();
-            renderBestTeam();
-            showToast('Slot cleared.', 'info');
-        }
-
-        /* =====================================================================
-           NEWS — render, add, delete
-           ===================================================================== */
-        function renderUpdates() {
-            const list = document.getElementById('updates-list');
-            if (!list) return;
-            if (updateNotes.length === 0) {
-                list.innerHTML = '<div class="news-loaded py-10 text-center bg-slate-900/50 border border-dashed border-slate-700 rounded-2xl"><p class="text-slate-400 text-sm">No news yet.</p></div>';
-                return;
-            }
-            list.innerHTML = updateNotes.map(note => {
-                const delBtn = isAdmin
-                    ? `<button type="button" onclick="deleteUpdateNote('${safeIdAttr(note.id)}')" class="text-slate-400 hover:text-red-400 p-1.5 rounded-lg hover:bg-slate-800">✕</button>`
-                    : '';
-                return `
-                    <div class="news-loaded bg-slate-900 border border-slate-800 rounded-2xl p-5">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="flex-1 min-w-0">
-                                <h4 class="text-base font-bold text-white">${escapeHtml(note.title)}</h4>
-                                <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(note.date || '')}</p>
-                                <p class="text-sm text-slate-300 mt-2 whitespace-pre-wrap">${escapeHtml(note.body || '')}</p>
-                            </div>
-                            ${delBtn}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function addUpdateNote() {
-            if (!requireAdmin()) return;
-            const titleEl = document.getElementById('update-title-input');
-            const bodyEl = document.getElementById('update-body-input');
-            const title = (titleEl?.value || '').trim();
-            const body = (bodyEl?.value || '').trim();
-            if (!title) { showToast('Title is required.', 'error'); return; }
-            updateNotes.unshift({
-                id: 'note-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
-                title,
-                body,
-                date: new Date().toLocaleString()
-            });
-            const ok = await saveNewsToCloud();
-            if (ok) {
-                titleEl.value = ''; bodyEl.value = '';
-                renderUpdates();
-                showToast('News added for everyone! ✅', 'success');
-            }
-        }
-
-        async function deleteUpdateNote(noteId) {
-            if (!requireAdmin()) return;
-            if (!confirm('Delete this news post?')) return;
-            updateNotes = updateNotes.filter(n => n.id !== noteId);
-            const ok = await saveNewsToCloud();
-            if (ok) {
-                renderUpdates();
-                showToast('News deleted.', 'info');
-            }
-        }
-
-        /* =====================================================================
-           INIT
-           ===================================================================== */
-        loadData();
-        applyAdminUI();
-        renderIndex();
-
-        document.addEventListener('keydown', e => {
-            if (e.key !== 'Escape') return;
-            closeAddUnitModal(); closeSelectUnitModal(); closeChangeTierModal();
-        });
-        ['add-unit-modal', 'select-unit-modal', 'change-tier-modal'].forEach(id => {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.addEventListener('click', e => {
-                if (e.target === modal) {
-                    if (id === 'add-unit-modal') closeAddUnitModal();
-                    if (id === 'select-unit-modal') closeSelectUnitModal();
-                    if (id === 'change-tier-modal') closeChangeTierModal();
-                }
-            });
-        });
-    </script>
+loadData();
+applyAdminUI();
+if(new URLSearchParams(location.search).get('hideAdmin') === '1') document.body.classList.add('hide-admin');
+renderIndex();
+setInterval(()=>{ if(newsLoaded) loadCloudData(true); }, 30000);
+</script>
 </body>
 </html>
